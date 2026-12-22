@@ -6,7 +6,7 @@ import { useGLTF } from '@react-three/drei';
 import React from 'react';
 
 export function Stage(props) {
-  const { nodes, materials } = useGLTF('./models/stage/model.gltf');
+  const { nodes, materials } = useGLTF('./models/stage/model.min.glb');
   return (
     <group {...props} dispose={null}>
       <group
@@ -556,4 +556,4 @@ export function Stage(props) {
   );
 }
 
-useGLTF.preload('./models/stage/model.gltf');
+useGLTF.preload('./models/stage/model.min.glb');

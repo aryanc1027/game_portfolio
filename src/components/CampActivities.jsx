@@ -78,11 +78,14 @@ const LanternHunt = () => {
   );
 };
 
-const BALL_START = [-10, GROUND_Y + 0.6, 4];
+const BALL_START = [-10.5, GROUND_Y + 0.6, 4];
 const BALL_RADIUS = 0.4;
-const GOAL_X = -15.5;
+const KICK_SPEED = 7;
+const KICK_LIFT = 1.2;
+const MAX_ROLL_DISTANCE = 12;
+const GOAL_X = -15;
 const GOAL_Z = 4;
-const GOAL_HALF_WIDTH = 1.5;
+const GOAL_HALF_WIDTH = 2;
 const GOAL_HEIGHT = 1.4;
 const GOAL_DEPTH = 0.9;
 const RESET_AFTER_GOAL_MS = 1200;
@@ -103,8 +106,25 @@ const BallGame = () => {
   };
 
   useFrame(() => {
-    if (ball.current && ball.current.translation().y < GROUND_Y - 5) resetBall();
+    if (!ball.current || isResetting.current) return;
+    const { x, y, z } = ball.current.translation();
+    const rollDistance = Math.hypot(x - BALL_START[0], z - BALL_START[2]);
+    if (y < GROUND_Y - 5 || rollDistance > MAX_ROLL_DISTANCE) resetBall();
   });
+
+  // A scripted kick away from the player; raw physics pushes from the capsule send the light ball in random directions.
+  const kickBall = (payload) => {
+    if (!isPlayer(payload) || isResetting.current) return;
+    const ballPosition = ball.current.translation();
+    const playerPosition = payload.other.rigidBody.translation();
+    const dx = ballPosition.x - playerPosition.x;
+    const dz = ballPosition.z - playerPosition.z;
+    const distance = Math.hypot(dx, dz) || 1;
+    ball.current.setLinvel(
+      vec3({ x: (dx / distance) * KICK_SPEED, y: KICK_LIFT, z: (dz / distance) * KICK_SPEED }),
+      true
+    );
+  };
 
   const handleGoal = (payload) => {
     if (!isBall(payload) || isResetting.current) return;
@@ -123,8 +143,9 @@ const BallGame = () => {
         name={BALL_BODY_NAME}
         colliders={false}
         position={BALL_START}
-        linearDamping={0.6}
-        angularDamping={0.4}
+        linearDamping={0.9}
+        angularDamping={0.6}
+        onCollisionEnter={kickBall}
       >
         <BallCollider args={[BALL_RADIUS]} density={0.25} restitution={0.6} friction={0.8} />
         <mesh>

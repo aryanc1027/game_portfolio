@@ -4,7 +4,7 @@ import { usePageStore } from '../store';
 
 export default function Character(props) {
   const group = useRef();
-  const { nodes, materials, animations } = useGLTF('./models/male/model.gltf');
+  const { nodes, materials, animations } = useGLTF('./models/male/model.min.glb');
   const { actions } = useAnimations(animations, group);
 
   const characterState = usePageStore((state) => state.characterState);
@@ -40,4 +40,4 @@ export default function Character(props) {
   );
 }
 
-useGLTF.preload('./models/male/model.gltf');
+useGLTF.preload('./models/male/model.min.glb');

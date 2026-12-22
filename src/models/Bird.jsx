@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { useAnimations, useGLTF } from '@react-three/drei';
 import React from 'react';
 
-const birdScene = '/models/bird/bird.glb';
+const birdScene = '/models/bird/bird.min.glb';
 
 export function Bird() {
   const birdRef = useRef();
