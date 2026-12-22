@@ -24,6 +24,7 @@ const SECTION_SYMBOLS = {
 const SECTIONS = Object.keys(SECTION_SYMBOLS);
 const BUBBLE_OFFSET = 3.5;
 const LABEL_HEIGHT = 2.45;
+const LABEL_TURN_IN = 0.35;
 const SECTION_LABELS = {
   projects: 'Projects',
   about: 'About',
@@ -41,7 +42,7 @@ export const Bubble = () => {
         const x = BUBBLE_OFFSET * Math.cos(angle) - BUBBLE_OFFSET * Math.sin(angle);
         const z = -BUBBLE_OFFSET * Math.sin(angle) - BUBBLE_OFFSET * Math.cos(angle);
         return (
-          <CampLabel key={id} position={[x, LABEL_HEIGHT, z]}>
+          <CampLabel key={id} position={[x, LABEL_HEIGHT, z]} rotation-y={-Math.sign(x) * LABEL_TURN_IN}>
             {SECTION_LABELS[id]}
           </CampLabel>
         );
