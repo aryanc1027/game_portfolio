@@ -12,6 +12,7 @@ import { Leva } from 'leva';
 import { Suspense } from 'react';
 import { Experience } from './components/Experience';
 import { Menu } from './components/Menu';
+import { HubHud } from './components/HubHud';
 import { VerticalNavbar } from './components/VerticalNavbar';
 import { HorizontalNavbar } from './components/HorizonalNavbar.jsx';
 import { About } from './pages/About';
@@ -82,6 +83,7 @@ function AppContent() {
               </Canvas>
               <Loader />
               <Menu />
+              <HubHud />
             </KeyboardControls>
           }
         />

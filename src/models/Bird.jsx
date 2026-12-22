@@ -14,14 +14,6 @@ export function Bird() {
     actions['Take 001'].play();
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, []);
-
   const paths = [
     (time) => ({
       y: 0 + Math.sin(time * 0.5) * 0.5,

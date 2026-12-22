@@ -5,124 +5,103 @@ import {
   VerticalTimelineElement,
 } from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
-import '../index.css';
+import { LevelLayout, LevelHeading } from '../components/LevelLayout';
+import { SkyIslands } from '../scenes/SkyIslands';
 
-export const Experience = () => {
-  return (
-    <section className="min-h-screen bg-gradient-to-b from-[#1a1f35] to-[#2a2f45] px-4 sm:px-6 pt-8 pb-8 sm:py-16 pt-[60px]">
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="glass-card mb-6 sm:mb-16 p-4 sm:p-8 text-center border border-white/5 bg-white/5">
-          <p className="text-white/90 text-xl sm:text-2xl font-bold tracking-wide">
-            Technologies, Frameworks, and Languages I've worked with:
-          </p>
-        </div>
+const logosThatFillTheIcon = new Set(['CERN', 'Plaid']);
 
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2 sm:gap-4 md:gap-6">
-          {skills.map((skill) => (
-            <div key={skill.name} className="skill-bubble">
-              <div
-                className="relative aspect-square rounded-xl sm:rounded-2xl bg-[#1a1f35]/80 
-                            border border-white/10
-                            sm:hover:bg-white/10 transition-all duration-500 p-3 sm:p-6
-                            shadow-[0_8px_30px_rgb(0,0,0,0.12)]
-                            sm:hover:shadow-[0_15px_30px_rgba(59,130,246,0.1)]
-                            sm:hover:border-white/20
-                            sm:hover:translate-y-[-4px]
-                            group"
-              >
-                <div className="flex justify-center items-center h-full">
-                  <img
-                    src={skill.imageUrl}
-                    alt={skill.name}
-                    className="w-2/3 sm:w-3/5 h-2/3 sm:h-3/5 object-contain transition-all duration-500
-                             sm:group-hover:scale-110 sm:group-hover:brightness-110"
-                  />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+const SkyBackdrop = () => (
+  <>
+    <div className="absolute inset-0 sky-gradient" />
+    <SkyIslands />
+  </>
+);
+
+const CompanyIcon = ({ experience }) =>
+  logosThatFillTheIcon.has(experience.company_name) ? (
+    <div className="flex justify-center items-center w-full h-full overflow-hidden rounded-full">
+      <img src={experience.icon} alt={experience.company_name} className="w-full h-full object-cover" />
+    </div>
+  ) : (
+    <div className="flex justify-center items-center w-full h-full p-1.5">
+      <img src={experience.icon} alt={experience.company_name} className="w-[72%] h-[72%] object-contain" />
+    </div>
+  );
+
+export const Experience = () => (
+  <LevelLayout path="/experience" backdrop={<SkyBackdrop />}>
+    <LevelHeading
+      eyebrow="INVENTORY"
+      title="Skills & Experience"
+      subtitle="Technologies, frameworks, and languages I've picked up along the way."
+    />
+
+    <div className="max-w-6xl mx-auto level-card p-4 sm:p-8">
+      <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
+        {skills.map((skill) => (
+          <div key={skill.name} className="inventory-slot group" title={skill.name}>
+            <img
+              src={skill.imageUrl}
+              alt={skill.name}
+              className="w-3/5 h-3/5 object-contain transition-transform duration-300 group-hover:scale-110"
+            />
+            <span className="inventory-slot__label">{skill.name}</span>
+          </div>
+        ))}
       </div>
+    </div>
 
-      <div className="max-w-7xl mx-auto mt-16 sm:mt-32 relative z-10">
-        <h3 className="text-white text-3xl sm:text-4xl font-bold text-center mb-8 sm:mb-16 tracking-tight">
-          Work Experience
-        </h3>
+    <div className="max-w-7xl mx-auto mt-20 sm:mt-28">
+      <LevelHeading
+        as="h2"
+        eyebrow="QUEST LOG"
+        title="Work Experience"
+        subtitle="Checkpoints I've cleared so far, newest first."
+      />
 
-        <div className="glass-card mb-8 sm:mb-16 p-4 sm:mb-8 border border-white/5 bg-white/5">
-          <p className="text-white/90 text-base sm:text-lg text-center font-light tracking-wide">
-            I've worked with a variety of companies and organizations to level up
-            my skills. Here's the rundown:
-          </p>
-        </div>
-
-        <VerticalTimeline lineColor={'rgba(255, 255, 255, 0.1)'}>
-          {experiences.map((experience) => (
-            <VerticalTimelineElement
-              key={experience.company_name}
-              dateClassName="text-white/60 font-light tracking-wide text-sm sm:text-base"
-              iconStyle={{
-                background: 'white',
-                boxShadow: '0 0 0 4px rgba(255, 255, 255, 0.1)',
-                backdropFilter: 'blur(12px)',
-              }}
-              contentStyle={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                backdropFilter: 'blur(12px)',
-                borderRadius: '12px sm:16px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.2)',
-                padding: '1.5rem sm:2rem',
-              }}
-              contentArrowStyle={{
-                borderRight: '7px solid rgba(255, 255, 255, 0.05)',
-              }}
-              icon={
-                experience.company_name === 'CERN' || experience.company_name === 'Plaid' ? (
-                  <div className="flex justify-center items-center w-full h-full overflow-hidden rounded-full">
-                    <img
-                      src={experience.icon}
-                      alt={experience.company_name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="flex justify-center items-center w-full h-full p-1.5">
-                    <img
-                      src={experience.icon}
-                      alt={experience.company_name}
-                      className="w-[72%] h-[72%] object-contain"
-                    />
-                  </div>
-                )
-              }
-            >
-              <div className="text-white space-y-3 sm:space-y-4">
-                <h3 className="text-lg sm:text-xl font-semibold tracking-wide">
-                  {experience.title}
-                </h3>
-                <p className="font-medium opacity-80 text-sm sm:text-base">
-                  {experience.company_name}
-                </p>
-                <ul className="space-y-2 sm:space-y-3 mt-4 sm:mt-6">
-                  {experience.points.map((point, index) => (
+      <VerticalTimeline lineColor="rgba(255, 255, 255, 0.35)">
+        {experiences.map((experience) => (
+          <VerticalTimelineElement
+            key={experience.company_name}
+            date={experience.date}
+            dateClassName="text-white/80 font-pixel text-[10px] tracking-widest"
+            iconStyle={{
+              background: 'white',
+              boxShadow: '0 0 0 4px var(--accent)',
+            }}
+            contentStyle={{
+              background: 'rgba(15, 23, 42, 0.72)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '12px',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)',
+            }}
+            contentArrowStyle={{ borderRight: '7px solid rgba(15, 23, 42, 0.72)' }}
+            icon={<CompanyIcon experience={experience} />}
+          >
+            <div className="text-white text-left space-y-3">
+              <h3 className="text-lg sm:text-xl font-semibold">{experience.title}</h3>
+              <p className="font-medium text-[var(--accent)] text-sm sm:text-base">
+                {experience.company_name}
+              </p>
+              {experience.points.length > 0 && (
+                <ul className="space-y-2 sm:space-y-3 mt-4 list-none p-0">
+                  {experience.points.map((point) => (
                     <li
-                      key={index}
-                      className="text-xs sm:text-sm opacity-70 pl-3 sm:pl-4 border-l border-white/20
-                       hover:border-white/40 transition-colors duration-300
-                       font-light tracking-wide leading-relaxed"
+                      key={point}
+                      className="text-xs sm:text-sm text-white/75 pl-3 sm:pl-4 border-l border-white/25 leading-relaxed"
                     >
                       {point}
                     </li>
                   ))}
                 </ul>
-              </div>
-            </VerticalTimelineElement>
-          ))}
-        </VerticalTimeline>
-      </div>
-    </section>
-  );
-};
+              )}
+            </div>
+          </VerticalTimelineElement>
+        ))}
+      </VerticalTimeline>
+    </div>
+  </LevelLayout>
+);
 
 export default Experience;

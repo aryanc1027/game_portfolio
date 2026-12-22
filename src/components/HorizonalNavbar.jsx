@@ -1,104 +1,84 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { levels } from '../levels';
+
+const LevelLink = ({ level, isActive, className = '', onClick }) => (
+  <Link
+    to={level.path}
+    onClick={onClick}
+    aria-current={isActive ? 'page' : undefined}
+    className={`level-nav-link ${isActive ? 'level-nav-link--active' : ''} ${className}`}
+    style={{ '--accent': level.accent }}
+  >
+    <span className="font-pixel text-[9px] tracking-widest opacity-80 mr-2">LV{level.number}</span>
+    {level.section} {level.icon}
+  </Link>
+);
 
 export const HorizontalNavbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768) { 
-        document.body.style.paddingTop = '60px'; 
-      } else {
-        document.body.style.paddingTop = '10px';
-      }
-    };
-
-    handleResize(); // Call once to set initial state
-    window.addEventListener('resize', handleResize);
-
+    document.body.style.paddingTop = '52px';
     return () => {
-      window.removeEventListener('resize', handleResize);
       document.body.style.paddingTop = '0px';
     };
   }, []);
 
-  const toggleMenu = () => {
-    console.log('Toggle menu clicked, current state:', isMenuOpen);
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const navItems = [
-    { to: "/about", text: "About ✨" },
-    { to: "/projects", text: "Projects ⚙️" },
-    { to: "/experience", text: "Experience ⚡" },
-    { to: "/contact", text: "Contact ☕" },
-  ];
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
 
   return (
-    <>
-    <nav
-  className="relative z-[1000] p-4 pt-2 w-screen max-w-full bg-[#1a1f35] transition-transform duration-150 translate-y-0"
->
-        <div className="flex justify-between items-center w-full relative z-[102]">
-          <Link
-            to="/"
-            className="text-white text-xl font-bold hover:text-[#9e69da]"
-          >
-            Home 🏠
-          </Link>
-          <div className="hidden md:flex">
-            {navItems.map((item, index) => (
-              <Link
-                key={index}
-                to={item.to}
-                className="text-white hover:text-[#9e69da] font-medium px-4 lg:px-8"
-              >
-                {item.text}
-              </Link>
-            ))}
-          </div>
-          <button
-            className="md:hidden text-white focus:outline-none flex flex-col gap-1.5 bg-transparent border-none p-0 z-[102]"
-            onClick={() => {
-              console.log('Button clicked!');
-              toggleMenu();
-            }}
-            style={{ background: 'none' }}
-          >
-            {isMenuOpen ? (
-              <div className="relative w-6 h-6">
-                <div className="absolute w-6 h-0.5 bg-white top-1/2 left-0 rotate-45"></div>
-                <div className="absolute w-6 h-0.5 bg-white top-1/2 left-0 -rotate-45"></div>
-              </div>
-            ) : (
-              <>
-                <div className="w-6 h-0.5 bg-white"></div>
-                <div className="w-6 h-0.5 bg-white"></div>
-                <div className="w-6 h-0.5 bg-white"></div>
-              </>
-            )}
-          </button>
+    <nav className="fixed top-0 inset-x-0 z-[1000] px-4 py-3 bg-[#0f1222]/80 backdrop-blur-md border-b border-white/10">
+      <div className="flex justify-between items-center w-full relative z-[102]">
+        <Link to="/" className="text-white text-base sm:text-lg font-bold hover:text-[#c4b5fd] no-underline">
+          ⛩ Hub World
+        </Link>
+        <div className="hidden md:flex gap-1 lg:gap-2">
+          {levels.map((level) => (
+            <LevelLink key={level.path} level={level} isActive={pathname === level.path} />
+          ))}
         </div>
-        <div 
-          className={`${
-            isMenuOpen ? 'flex' : 'hidden'
-          } md:hidden fixed left-0 top-8 w-screen h-[calc(100vh-56px)] bg-[#1a1f35] z-[1100] flex-col items-center justify-center`}
+        <button
+          className="md:hidden text-white focus:outline-none flex flex-col gap-1.5 border-none p-0 z-[102]"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          style={{ background: 'none' }}
+          aria-label={isMenuOpen ? 'Close level select' : 'Open level select'}
+          aria-expanded={isMenuOpen}
         >
-          <div className="flex flex-col items-center justify-start mb-20 pb-20 text-center w-full space-y-6 ">
-            {navItems.map((item, index) => (
-              <Link
-                key={index}
-                to={item.to}
-                className="text-white text-2xl hover:text-[#9e69da] font-medium transition-all duration-300 block py-1 w-full"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.text}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </nav>
-    </>
+          {isMenuOpen ? (
+            <div className="relative w-6 h-6">
+              <div className="absolute w-6 h-0.5 bg-white top-1/2 left-0 rotate-45"></div>
+              <div className="absolute w-6 h-0.5 bg-white top-1/2 left-0 -rotate-45"></div>
+            </div>
+          ) : (
+            <>
+              <div className="w-6 h-0.5 bg-white"></div>
+              <div className="w-6 h-0.5 bg-white"></div>
+              <div className="w-6 h-0.5 bg-white"></div>
+            </>
+          )}
+        </button>
+      </div>
+      <div
+        className={`${
+          isMenuOpen ? 'flex' : 'hidden'
+        } md:hidden fixed left-0 top-[52px] w-screen h-[calc(100dvh-52px)] bg-[#0f1222] z-[1100] flex-col items-center justify-center gap-4`}
+      >
+        <p className="font-pixel text-[10px] tracking-[0.3em] text-white/60 mb-2">LEVEL SELECT</p>
+        {levels.map((level) => (
+          <LevelLink
+            key={level.path}
+            level={level}
+            isActive={pathname === level.path}
+            className="text-2xl"
+            onClick={() => setIsMenuOpen(false)}
+          />
+        ))}
+      </div>
+    </nav>
   );
 };
 

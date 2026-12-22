@@ -1,124 +1,85 @@
-import React, { useEffect } from 'react';
+import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Suspense } from 'react';
 import Bird from '../models/Bird';
 import Loader from '../components/Loader';
+import { LevelLayout, LevelHeading } from '../components/LevelLayout';
 
-const Contact = () => {
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.innerWidth >= 768) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = 'auto';
-      }
-    };
+const contactLinks = [
+  {
+    label: 'Email',
+    links: [
+      { href: 'mailto:aryanc@unc.edu', text: 'aryanc@unc.edu' },
+      { href: 'mailto:aryanc1027@gmail.com', text: 'aryanc1027@gmail.com' },
+    ],
+  },
+  {
+    label: 'LinkedIn',
+    links: [{ href: 'https://www.linkedin.com/in/aryanc1027/', text: 'Connect with me →', external: true }],
+  },
+  {
+    label: 'GitHub',
+    links: [{ href: 'https://github.com/aryanc1027', text: 'View my projects →', external: true }],
+  },
+  {
+    label: 'Quick Message',
+    links: [{ href: 'mailto:aryanc1027@gmail.com', text: 'Send a hello! ✨ →' }],
+  },
+];
 
-    handleScroll();
-    window.addEventListener('resize', handleScroll);
-    return () => {
-      window.removeEventListener('resize', handleScroll);
-      document.body.style.overflow = 'auto';
-    };
-  }, []);
+const StarlightBackdrop = () => (
+  <>
+    <div className="absolute inset-0 night-sky" />
+    <div className="absolute inset-0 night-stars" />
+    <div className="absolute inset-0 night-stars night-stars--far" />
+    <div className="absolute inset-x-0 bottom-0 h-[28vh] night-summit" />
+    <div className="absolute inset-0">
+      <Canvas
+        orthographic
+        camera={{
+          zoom: window.innerWidth < 768 ? 30 : 50,
+          position: [0, 0, 100],
+          near: 0.1,
+          far: 1000,
+        }}
+      >
+        <Suspense fallback={<Loader />}>
+          <directionalLight position={[-1, 5, 2]} intensity={1.5} />
+          <ambientLight intensity={0.5} />
+          <Bird />
+        </Suspense>
+      </Canvas>
+    </div>
+  </>
+);
 
-  return (
-    <div className="relative min-h-screen md:h-screen overflow-auto bg-[#1a1f35]">
-      <div className="absolute top-0 left-0 w-full h-full z-0">
-        <Canvas
-          orthographic
-          camera={{
-            zoom: window.innerWidth < 768 ? 30 : 50,
-            position: [0, 0, 100],
-            near: 0.1,
-            far: 1000,
-          }}
-        >
-          <Suspense fallback={<Loader />}>
-            <directionalLight position={[-1, 5, 2]} intensity={1.5} />
-            <ambientLight intensity={0.5} />
-            <Bird />
-          </Suspense>
-        </Canvas>
-      </div>
+const Contact = () => (
+  <LevelLayout path="/contact" backdrop={<StarlightBackdrop />}>
+    <LevelHeading
+      eyebrow="SAVE POINT"
+      title="Let's Connect!"
+      subtitle="You made it to the summit. Leave a message and I'll get back to you."
+    />
 
-      <div className="relative z-[3] w-full h-full py-10 md:py-0 px-4 md:px-8 flex items-start md:items-center justify-center">
-        <div className="max-w-4xl w-full bg-[#1a1f35]/70 rounded-3xl p-6 md:p-12 text-white">
-          <h1 className="text-4xl md:text-5xl font-bold mb-8 md:mb-12 text-center">Let's Connect!</h1>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-8">
-            {/* Email Section */}
-            <div
-              className="bg-[#2a2f45]/70 rounded-2xl p-6 md:p-8 md:hover:bg-[#2a2f45]/50 
-              transition-all duration-300 md:hover:scale-105 md:hover:translate-y-[-8px] md:hover:shadow-xl"
-            >
-              <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Email</h2>
-              <div className="space-y-2 md:space-y-3">
-                <a
-                  href="mailto:aryanc@unc.edu"
-                  className="block text-lg md:text-xl hover:text-[#9e69da] transition-colors"
-                >
-                  aryanc@unc.edu
-                </a>
-                <a
-                  href="mailto:aryanc1027@gmail.com"
-                  className="block text-lg md:text-xl hover:text-[#9e69da] transition-colors"
-                >
-                  aryanc1027@gmail.com
-                </a>
-              </div>
-            </div>
-
-            {/* LinkedIn Section */}
-            <div
-              className="bg-[#2a2f45]/70 rounded-2xl p-6 md:p-8 md:hover:bg-[#2a2f45]/50 
-              transition-all duration-300 md:hover:scale-105 md:hover:translate-y-[-8px] md:hover:shadow-xl"
-            >
-              <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">LinkedIn</h2>
+    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
+      {contactLinks.map((card) => (
+        <div key={card.label} className="level-card level-card--interactive p-6 sm:p-8">
+          <h2 className="text-2xl md:text-3xl font-semibold mb-4">{card.label}</h2>
+          <div className="space-y-2">
+            {card.links.map((link) => (
               <a
-                href="https://www.linkedin.com/in/aryanc1027/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-lg md:text-xl hover:text-[#9e69da] transition-colors"
+                key={link.href + link.text}
+                href={link.href}
+                {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
+                className="block text-lg md:text-xl hover:text-[var(--accent)] transition-colors break-all"
               >
-                Connect with me →
+                {link.text}
               </a>
-            </div>
-
-            {/* GitHub Section */}
-            <div
-              className="bg-[#2a2f45]/70 rounded-2xl p-6 md:p-8 md:hover:bg-[#2a2f45]/50 
-              transition-all duration-300 md:hover:scale-105 md:hover:translate-y-[-8px] md:hover:shadow-xl"
-            >
-              <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">GitHub</h2>
-              <a
-                href="https://github.com/aryanc1027"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-lg md:text-xl hover:text-[#9e69da] transition-colors"
-              >
-                View my projects →
-              </a>
-            </div>
-
-            {/* Quick Message Section */}
-            <div
-              className="bg-[#2a2f45]/70 rounded-2xl p-6 md:p-8 md:hover:bg-[#2a2f45]/50 
-              transition-all duration-300 md:hover:scale-105 md:hover:translate-y-[-8px] md:hover:shadow-xl"
-            >
-              <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Quick Message</h2>
-              <a
-                href="mailto:aryanc1027@gmail.com"
-                className="text-lg md:text-xl hover:text-[#9e69da] transition-colors"
-              >
-                Send a hello! ✨ →
-              </a>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      ))}
     </div>
-  );
-};
+  </LevelLayout>
+);
 
 export default Contact;

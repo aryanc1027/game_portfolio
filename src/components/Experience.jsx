@@ -8,6 +8,7 @@ import { usePageStore } from '../store';
 import { CharacterController } from './CharacterController';
 import { Bubble } from './Bubble';
 import { Stage } from './Stage';
+import { HubBoundary } from './HubBoundary';
 import { useState, useEffect, useRef } from 'react';
 
 export const Experience = () => {
@@ -103,7 +104,7 @@ export const Experience = () => {
             fontSize={window.innerWidth < 768 ? 0.17 : 0.27}
             font="./fonts/Poppins-ExtraBold.ttf"
           >
-            Run into the bubbles to explore
+            Run into a bubble, or walk through the gate
             <meshStandardMaterial color={'white'} opacity={1} transparent />
           </Text>
         </Text>
@@ -146,6 +147,8 @@ export const Experience = () => {
         >
           <CylinderCollider args={[1 / 2, 5]} />
         </RigidBody>
+
+        <HubBoundary />
 
         {/* CHARACTER */}
         <CharacterController />
