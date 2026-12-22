@@ -69,7 +69,7 @@ export const LoadingIntro = () => {
       <div className="text-center p-4">
         <h1 className="text-2xl md:text-4xl font-bold mb-2">Aryan Choudhary</h1>
         <p className="text-base md:text-xl font-semibold text-white/80">
-          Computer Science and Applied Mathematics at UNC Chapel Hill
+          Software Engineer at Plaid
         </p>
       </div>
       <ToriiRunner progress={progress} />

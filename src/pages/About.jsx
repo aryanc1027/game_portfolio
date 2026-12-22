@@ -20,7 +20,7 @@ export const About = () => (
   <SectionLayout path="/about">
     <SectionHeading
       title="Hey there! I'm Aryan Choudhary"
-      subtitle="Computer Science and Applied Mathematics double major at UNC Chapel Hill. Here's where I've worked, newest first."
+      subtitle="Here's where I've worked, newest first."
     />
 
     <ol className="trail">
