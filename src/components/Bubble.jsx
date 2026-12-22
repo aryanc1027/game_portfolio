@@ -2,6 +2,7 @@ import { Center, Cylinder, Sphere, Text3D } from '@react-three/drei';
 import { CylinderCollider, RigidBody } from '@react-three/rapier';
 import { useNavigate } from 'react-router-dom';
 import { CampLabel } from './CampLabel';
+import { PLAYER_BODY_NAME } from './bodyNames';
 
 const BUBBLE_GLASS = {
   transmission: 1,
@@ -56,7 +57,9 @@ export const Bubble = () => {
             <RigidBody
               colliders={false}
               type="fixed"
-              onCollisionEnter={() => navigate(`/${id}`)}
+              onCollisionEnter={({ other }) =>
+                other.rigidBodyObject?.name === PLAYER_BODY_NAME && navigate(`/${id}`)
+              }
             >
               <CylinderCollider args={[0.25 / 2, 1]} />
               <Cylinder scale={[1, 0.25, 1]}>

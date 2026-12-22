@@ -79,7 +79,10 @@ const GATE_Z = 4;
 const GATE_HALF_WIDTH = 1.8;
 const GATE_HEIGHT = 2;
 const POST_RADIUS = 0.1;
-const RESET_AFTER_GOAL_MS = 1200;
+// Long enough for the ball to roll fully past the gate before it respawns.
+const RESET_AFTER_GOAL_MS = 2400;
+const BURST_SPARKS = 18;
+const BURST_SECONDS = 1.2;
 const SHADOW_FADE_HEIGHT = 2;
 
 const TORII_RED = '#e0564f';
@@ -133,6 +136,41 @@ const KickGate = () => {
   );
 };
 
+// Lantern sparks that pop out of the gate's crossbar when a goal is scored.
+const sparkDirections = Array.from({ length: BURST_SPARKS }, (_, index) => {
+  const angle = (index / BURST_SPARKS) * Math.PI * 2;
+  const speed = 1.6 + (index % 3) * 0.5;
+  return [Math.cos(angle) * 0.6 - 1, 2.4 + (index % 4) * 0.5, Math.sin(angle) * speed];
+});
+
+const GoalBurst = ({ scoredAt }) => {
+  const sparks = useRef();
+
+  useFrame(() => {
+    const group = sparks.current;
+    const elapsed = scoredAt.current === null ? Infinity : (performance.now() - scoredAt.current) / 1000;
+    group.visible = elapsed < BURST_SECONDS;
+    if (!group.visible) return;
+    const fade = 1 - elapsed / BURST_SECONDS;
+    group.children.forEach((spark, index) => {
+      const [vx, vy, vz] = sparkDirections[index];
+      spark.position.set(vx * elapsed, vy * elapsed - 4 * elapsed * elapsed, vz * elapsed);
+      spark.scale.setScalar(fade);
+    });
+  });
+
+  return (
+    <group ref={sparks} position={[GATE_X, GROUND_Y + GATE_HEIGHT, GATE_Z]} visible={false}>
+      {sparkDirections.map((_, index) => (
+        <mesh key={index}>
+          <boxGeometry args={[0.14, 0.14, 0.14]} />
+          <meshStandardMaterial color="#ffe0a8" emissive="#ffb347" emissiveIntensity={2.5} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
 const BallGame = () => {
   const { scoreGoal, showHubMessage } = usePageStore((state) => ({
     scoreGoal: state.scoreGoal,
@@ -141,6 +179,7 @@ const BallGame = () => {
   const ball = useRef();
   const shadow = useRef();
   const isResetting = useRef(false);
+  const goalScoredAt = useRef(null);
 
   const resetBall = () => {
     ball.current.setTranslation(vec3({ x: BALL_START[0], y: BALL_START[1], z: BALL_START[2] }), true);
@@ -179,6 +218,7 @@ const BallGame = () => {
     const isGoingThroughFront = ball.current.linvel().x < 0;
     if (!isBall(payload) || isResetting.current || !isGoingThroughFront) return;
     isResetting.current = true;
+    goalScoredAt.current = performance.now();
     scoreGoal();
     showHubMessage('Goal!');
     setTimeout(resetBall, RESET_AFTER_GOAL_MS);
@@ -220,6 +260,7 @@ const BallGame = () => {
         />
       </RigidBody>
       <KickGate />
+      <GoalBurst scoredAt={goalScoredAt} />
     </>
   );
 };
@@ -231,7 +272,7 @@ const CAMPERS = [
   },
   {
     position: [-10.21, -7.06],
-    line: 'Kick the ball through the little gate past the steps on this side. The big gate behind the stage leads to Lantern Run.',
+    line: 'Kick the ball through the little gate past the steps on this side.',
   },
 ];
 
