@@ -1,4 +1,4 @@
-import React, { lazy, useState, useMemo, useEffect } from 'react';
+import { lazy, useState, useMemo, useEffect, Suspense } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,7 +9,6 @@ import {
 import { KeyboardControls, useFont } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
-import { Suspense } from 'react';
 import { Experience } from './components/Experience';
 import { CAMERA_DISTANCE, CAMERA_HEIGHT } from './components/hubCamera';
 import { LoadingIntro } from './components/LoadingIntro';

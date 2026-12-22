@@ -1,8 +1,7 @@
-import React from 'react';
 import { projects } from '../constants/index';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 
-export const Projects = () => (
+const Projects = () => (
   <SectionLayout path="/projects">
     <SectionHeading
       title="Things I've Built"

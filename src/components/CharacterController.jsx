@@ -15,9 +15,7 @@ const MOBILE_MOVEMENT_SPEED = 0.02;
 const MOBILE_MAX_SPEED = 0.04;
 const MAX_VEL = 3;
 const RUN_VEL = 0.25;
-const TOUCH_SENSITIVITY = 0.05;
 const JOYSTICK_RADIUS = 50;
-const DEAD_ZONE = 10;
 const FLOOR_NORMAL_MIN_Y = 0.5;
 
 // Reused every frame so the render loop does not allocate.

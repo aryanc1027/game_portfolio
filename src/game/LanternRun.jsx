@@ -20,7 +20,7 @@ const GamePanel = ({ title, children, actionLabel, onAction }) => (
   </div>
 );
 
-export const LanternRun = () => {
+const LanternRun = () => {
   const [status, setStatus] = useState('ready');
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(readBestScore);

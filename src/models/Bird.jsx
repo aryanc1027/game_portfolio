@@ -10,7 +10,9 @@ const birdScene = '/models/bird/bird.min.glb';
 const campMaterial = (color) =>
   new MeshStandardMaterial({ color, flatShading: true, roughness: 0.9, side: DoubleSide });
 
-export function Bird({ color = '#c9b8e8' }) {
+const BIRD_COLOR = '#c9b8e8';
+
+function Bird() {
   const birdRef = useRef();
   const { scene, animations } = useGLTF(birdScene);
   const { actions } = useAnimations(animations, birdRef);
@@ -20,11 +22,11 @@ export function Bird({ color = '#c9b8e8' }) {
   }, []);
 
   useEffect(() => {
-    const material = campMaterial(color);
+    const material = campMaterial(BIRD_COLOR);
     scene.traverse((object) => {
       if (object.isMesh) object.material = material;
     });
-  }, [scene, color]);
+  }, [scene]);
 
   const paths = [
     (time) => ({
@@ -72,7 +74,6 @@ export function Bird({ color = '#c9b8e8' }) {
     birdRef.current.position.y = path.y;
     birdRef.current.position.z = path.z;
 
-    //console.log('Bird position:', birdRef.current.position);
 
     const isMobile = window.innerWidth <= 768;
     if (isMobile) {
@@ -94,7 +95,6 @@ export function Bird({ color = '#c9b8e8' }) {
     } else {
       birdRef.current.position.x -= 0.045;
     }
-    //console.log('current position', birdRef.current.position.x);
   });
 
   return (

@@ -1,8 +1,7 @@
-import React from 'react';
 import { skills } from '../constants/index';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 
-export const Technologies = () => (
+const Technologies = () => (
   <SectionLayout path="/technologies">
     <SectionHeading
       title="What I Work With"

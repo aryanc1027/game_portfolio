@@ -35,8 +35,6 @@ import {
   linkedin,
   room,
   plane,
-  arrow,
-
 } from '../assets/icons';
 
 export const skills = [
@@ -44,147 +42,119 @@ export const skills = [
   {
     imageUrl: c,
     name: 'C',
-    type: 'Programming Language',
   },
   {
     imageUrl: csharp,
     name: 'C#',
-    type: 'Programming Language',
   },
   {
     imageUrl: java,
     name: 'Java',
-    type: 'Programming Language',
   },
   {
     imageUrl: php,
     name: 'PHP',
-    type: 'Programming Language',
   },
   {
     imageUrl: dart,
     name: 'Dart',
-    type: 'Programming Language',
   },
   {
     imageUrl: golang,
     name: 'Go',
-    type: 'Programming Language',
   },
   {
     imageUrl: javascript,
     name: 'JavaScript',
-    type: 'Frontend',
   },
   {
     imageUrl: typescript,
     name: 'TypeScript',
-    type: 'Frontend',
   },
   {
     imageUrl: python,
     name: 'Python',
-    type: 'Backend',
   },
   // Frontend
   {
     imageUrl: angular,
     name: 'Angular',
-    type: 'Frontend',
   },
   {
     imageUrl: dotnet,
     name: '.NET',
-    type: 'Backend',
   },
   {
     imageUrl: react,
     name: 'React',
-    type: 'Frontend',
   },
   {
     imageUrl: nextjs,
     name: 'Next.js',
-    type: 'Frontend',
   },
   {
     imageUrl: html,
     name: 'HTML',
-    type: 'Frontend',
   },
   {
     imageUrl: css,
     name: 'CSS',
-    type: 'Frontend',
   },
   {
     imageUrl: tailwindcss,
     name: 'Tailwind CSS',
-    type: 'Frontend',
   },
   // Backend & Databases
   {
     imageUrl: nodejs,
     name: 'Node.js',
-    type: 'Backend',
   },
   {
     imageUrl: fastapi,
     name: 'FastAPI',
-    type: 'Backend',
   },
   {
     imageUrl: sql,
     name: 'SQL',
-    type: 'Database',
   },
   {
     imageUrl: postgresql,
     name: 'PostgreSQL',
-    type: 'Database',
   },
   {
     imageUrl: mysql,
     name: 'MySQL',
-    type: 'Database',
   },
   {
     imageUrl: sqlalchemy,
     name: 'SQLAlchemy',
-    type: 'Database',
   },
   // DevOps & Cloud
   {
     imageUrl: docker,
     name: 'Docker',
-    type: 'DevOps',
   },
   {
     imageUrl: kubernetes,
     name: 'Kubernetes',
-    type: 'DevOps',
   },
   {
     imageUrl: aws,
     name: 'AWS',
-    type: 'Cloud',
   },
   {
     imageUrl: azure,
     name: 'Azure',
-    type: 'Cloud',
   },
   // Mobile Development
   {
     imageUrl: flutter,
     name: 'Flutter',
-    type: 'Mobile Development',
   },
   // Version Control
   {
     imageUrl: github,
     name: 'GitHub',
-    type: 'Version Control',
   },
 ];
 
@@ -192,7 +162,6 @@ export const experiences = [
   {
     title: 'Software Engineer',
     company_name: 'Plaid',
-    iconBg: 'white',
     icon: plaid,
     date: 'July 2026 - Present',
     points: ['Internal AI and developer tooling for Plaid engineers: coding agents, MCP servers, and plugins.'],
@@ -200,7 +169,6 @@ export const experiences = [
   {
     title: 'Software Engineering Intern',
     company_name: 'CERN',
-    iconBg: 'white',
     icon: cern,
     date: 'May 2025 - August 2025',
     points: [
@@ -214,7 +182,6 @@ export const experiences = [
   {
     title: 'Chief Technology Officer',
     company_name: 'Speedi Delivery',
-    iconBg: 'white',
     icon: speedi,
     date: 'June 2024 - Present',
     points: [
@@ -227,7 +194,6 @@ export const experiences = [
   {
     title: 'Software Engineering Intern',
     company_name: 'LPL Financial',
-    iconBg: 'white',
     icon: lpl,
     date: 'June 2024 - August 2024',
     points: [
@@ -239,7 +205,6 @@ export const experiences = [
   {
     title: 'Software Engineering Intern',
     company_name: 'IndustryApps',
-    iconBg: 'white',
     icon: industryapps,
     date: 'June 2023 - August 2023',
     points: [

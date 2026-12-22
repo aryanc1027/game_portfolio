@@ -1,5 +1,5 @@
 import { useAnimations, useGLTF } from '@react-three/drei';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePageStore } from '../store';
 
 export default function Character(props) {

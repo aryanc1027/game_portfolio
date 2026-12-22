@@ -1,4 +1,3 @@
-import React from 'react';
 import { experiences } from '../constants/index';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 
@@ -16,7 +15,7 @@ const CompanyIcon = ({ experience }) => (
   />
 );
 
-export const About = () => (
+const About = () => (
   <SectionLayout path="/about">
     <SectionHeading
       title="Hey there! I'm Aryan Choudhary"

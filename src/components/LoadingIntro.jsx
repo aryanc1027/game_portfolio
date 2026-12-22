@@ -30,10 +30,9 @@ const ToriiRunner = ({ progress }) => (
 
 export const LoadingIntro = () => {
   const { progress, active } = useProgress();
-  const { isIntroComplete, completeIntro, navigateTo } = usePageStore((state) => ({
+  const { isIntroComplete, completeIntro } = usePageStore((state) => ({
     isIntroComplete: state.isIntroComplete,
     completeIntro: state.completeIntro,
-    navigateTo: state.navigateTo,
   }));
   const [minimumTimeElapsed, setMinimumTimeElapsed] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -49,7 +48,6 @@ export const LoadingIntro = () => {
     if (isIntroComplete || !isLoaded || !minimumTimeElapsed) return;
     const fadeTimer = setTimeout(() => setIsLeaving(true), SETTLE_MS);
     const enterTimer = setTimeout(() => {
-      navigateTo('portfolio');
       completeIntro();
     }, SETTLE_MS + FADE_OUT_MS);
     return () => {
@@ -57,7 +55,7 @@ export const LoadingIntro = () => {
       clearTimeout(enterTimer);
       setIsLeaving(false);
     };
-  }, [isIntroComplete, isLoaded, minimumTimeElapsed, navigateTo, completeIntro]);
+  }, [isIntroComplete, isLoaded, minimumTimeElapsed, completeIntro]);
 
   if (isIntroComplete) return null;
 

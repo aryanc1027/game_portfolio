@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 import { ToriiMark } from '../components/ToriiMark';
 
