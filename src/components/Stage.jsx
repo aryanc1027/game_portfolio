@@ -23,7 +23,7 @@ export function Stage(props) {
         />
       </group>
       <group
-        position={[-5.03, 1.77, -11.44]}
+        position={[-7.3, 1.77, -12.6]}
         rotation={[Math.PI, -1.19, Math.PI]}
         scale={7.96}
       >
@@ -37,7 +37,7 @@ export function Stage(props) {
         />
       </group>
       <group
-        position={[5.03, 1.77, -11.44]}
+        position={[7.3, 1.77, -12.6]}
         rotation={[Math.PI, -0.45, Math.PI]}
         scale={7.96}
       >
@@ -349,14 +349,14 @@ export function Stage(props) {
       <mesh
         geometry={nodes.cactus_01.geometry}
         material={materials['Material.018']}
-        position={[-8.1, 1.22, -1.5]}
+        position={[-10.5, 1.22, -2.8]}
         rotation={[0, 0.49, 0]}
         scale={[0.27, 1.41, 0.27]}
       />
       <mesh
         geometry={nodes.cactus_02.geometry}
         material={materials['Material.019']}
-        position={[-3.3, 0.85, -8.59]}
+        position={[-8, 0.85, 7]}
         rotation={[0, 0.06, 0]}
         scale={[0.16, 0.86, 0.16]}
       />

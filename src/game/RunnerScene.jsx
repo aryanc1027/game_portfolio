@@ -27,6 +27,8 @@ const POST_SPACING = 8;
 const POST_COUNT = 10;
 const GATE_SPACING = 32;
 const GATE_COUNT = 3;
+// Wide enough that both posts stand outside the outer lanes, so no lane runs through a post.
+const GATE_SCALE = 24;
 const STONE_POOL = 18;
 const LANTERN_POOL = 14;
 
@@ -94,7 +96,7 @@ const Scenery = ({ distance }) => {
       ))}
       {Array.from({ length: GATE_COUNT }, (_, index) => (
         <group key={`gate-${index}`} ref={(group) => (gates.current[index] = group)}>
-          <Torii position-y={2.6} rotation={[Math.PI, -0.82, Math.PI]} scale={12} />
+          <Torii position-y={6.5} rotation={[Math.PI, -0.82, Math.PI]} scale={GATE_SCALE} />
         </group>
       ))}
     </>

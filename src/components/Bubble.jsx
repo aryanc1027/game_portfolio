@@ -1,6 +1,7 @@
 import { Center, Cylinder, Sphere, Text3D } from '@react-three/drei';
 import { CylinderCollider, RigidBody } from '@react-three/rapier';
 import { useNavigate } from 'react-router-dom';
+import { CampLabel } from './CampLabel';
 
 const BUBBLE_GLASS = {
   transmission: 1,
@@ -21,62 +22,36 @@ const SECTION_SYMBOLS = {
   contact: '☕',
 };
 const SECTIONS = Object.keys(SECTION_SYMBOLS);
+const BUBBLE_OFFSET = 3.5;
+const LABEL_HEIGHT = 2.45;
+const SECTION_LABELS = {
+  projects: 'Projects',
+  about: 'About',
+  technologies: 'Technologies',
+  contact: 'Contact',
+};
 
 export const Bubble = () => {
   const navigate = useNavigate();
 
   return (
     <group>
+      {SECTIONS.map((id, index) => {
+        const angle = (index / SECTIONS.length) * Math.PI * 2;
+        const x = BUBBLE_OFFSET * Math.cos(angle) - BUBBLE_OFFSET * Math.sin(angle);
+        const z = -BUBBLE_OFFSET * Math.sin(angle) - BUBBLE_OFFSET * Math.cos(angle);
+        return (
+          <CampLabel key={id} position={[x, LABEL_HEIGHT, z]}>
+            {SECTION_LABELS[id]}
+          </CampLabel>
+        );
+      })}
       {SECTIONS.map((id, index) => (
         <group
           key={id}
           rotation-y={(index / SECTIONS.length) * Math.PI * 2}
         >
-          <group position-x={3.5} position-z={-3.5}>
-            <Center position-y={2.5} position-x={0.1}>
-              <Text3D
-                font={'./fonts/font.json'}
-                size={id === 'technologies' ? 0.32 : 0.4}
-                rotation-y={
-                  -(index / SECTIONS.length) * Math.PI * 2 +
-                  (id === 'technologies' || id === 'about'
-                    ? 0.4
-                    : id === 'projects' || id === 'contact'
-                      ? -0.4
-                      : 0)
-                }
-                position-x={
-                  id === 'projects'
-                    ? 0
-                    : id === 'about'
-                      ? -1.4
-                      : id === 'technologies'
-                        ? -0.2
-                        : id === 'contact'
-                          ? -0.4
-                          : 0
-                }
-                position-z={
-                  id === 'about'
-                    ? 0.06
-                    : id === 'technologies'
-                      ? -1.3
-                      : id === 'contact'
-                        ? -0.2
-                        : id === 'projects'
-                          ? -0.4
-                          : 0
-                }
-              >
-                {id.toUpperCase()}
-                <meshStandardMaterial
-                  color="#ebbe89"
-                  metalness={0.5}
-                  roughness={0.2}
-                />
-              </Text3D>
-            </Center>
-
+          <group position-x={BUBBLE_OFFSET} position-z={-BUBBLE_OFFSET}>
             <RigidBody
               colliders={false}
               type="fixed"
