@@ -17,10 +17,7 @@ const CompanyIcon = ({ experience }) => (
 
 const About = () => (
   <SectionLayout path="/about">
-    <SectionHeading
-      title="Hey there! I'm Aryan Choudhary"
-      subtitle="Here's where I've worked, newest first."
-    />
+    <SectionHeading title="Where I've Worked" />
 
     <ol className="trail">
       {experiences.map((experience) => (
