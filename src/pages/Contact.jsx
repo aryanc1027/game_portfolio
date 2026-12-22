@@ -1,81 +1,31 @@
-import React, { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
-import Bird from '../models/Bird';
-import Loader from '../components/Loader';
+import React from 'react';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 
-const contactLinks = [
-  {
-    label: 'Email',
-    links: [
-      { href: 'mailto:aryanc@unc.edu', text: 'aryanc@unc.edu' },
-      { href: 'mailto:aryanc1027@gmail.com', text: 'aryanc1027@gmail.com' },
-    ],
-  },
-  {
-    label: 'LinkedIn',
-    links: [{ href: 'https://www.linkedin.com/in/aryanc1027/', text: 'Connect with me →', external: true }],
-  },
-  {
-    label: 'GitHub',
-    links: [{ href: 'https://github.com/aryanc1027', text: 'View my projects →', external: true }],
-  },
-  {
-    label: 'Quick Message',
-    links: [{ href: 'mailto:aryanc1027@gmail.com', text: 'Send a hello! ✨ →' }],
-  },
+const contactRows = [
+  { label: 'Email', href: 'mailto:aryanc1027@gmail.com', text: 'aryanc1027@gmail.com' },
+  { label: 'School email', href: 'mailto:aryanc@unc.edu', text: 'aryanc@unc.edu' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aryanc1027/', text: 'linkedin.com/in/aryanc1027', external: true },
+  { label: 'GitHub', href: 'https://github.com/aryanc1027', text: 'github.com/aryanc1027', external: true },
 ];
 
-const NightBackdrop = () => (
-  <>
-    <div className="absolute inset-0 night-sky" />
-    <div className="absolute inset-0 night-stars" />
-    <div className="absolute inset-0 night-stars night-stars--far" />
-    <div className="absolute inset-x-0 bottom-0 h-[28vh] night-summit" />
-    <div className="absolute inset-0">
-      <Canvas
-        orthographic
-        camera={{
-          zoom: window.innerWidth < 768 ? 30 : 50,
-          position: [0, 0, 100],
-          near: 0.1,
-          far: 1000,
-        }}
-      >
-        <Suspense fallback={<Loader />}>
-          <directionalLight position={[-1, 5, 2]} intensity={1.5} />
-          <ambientLight intensity={0.5} />
-          <Bird />
-        </Suspense>
-      </Canvas>
-    </div>
-  </>
-);
-
 const Contact = () => (
-  <SectionLayout path="/contact" backdrop={<NightBackdrop />}>
+  <SectionLayout path="/contact">
     <SectionHeading
-      eyebrow="Contact"
-      title="Let's Connect!"
-      subtitle="Reach out by email, or find me on LinkedIn and GitHub."
+      title="Get in Touch"
+      subtitle="I work on Intelligent Tooling at Plaid. Email is the fastest way to reach me."
     />
 
-    <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
-      {contactLinks.map((card) => (
-        <div key={card.label} className="section-card section-card--interactive p-6 sm:p-8">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-4">{card.label}</h2>
-          <div className="space-y-2">
-            {card.links.map((link) => (
-              <a
-                key={link.href + link.text}
-                href={link.href}
-                {...(link.external && { target: '_blank', rel: 'noopener noreferrer' })}
-                className="block text-lg md:text-xl hover:text-[var(--accent)] transition-colors break-all"
-              >
-                {link.text}
-              </a>
-            ))}
-          </div>
+    <div className="section-card max-w-2xl mx-auto px-6 sm:px-8 py-2 text-left" data-perch>
+      {contactRows.map((row) => (
+        <div key={row.label} className="contact-row">
+          <span className="text-[var(--stone)] text-base">{row.label}</span>
+          <a
+            href={row.href}
+            {...(row.external && { target: '_blank', rel: 'noopener noreferrer' })}
+            className="text-base sm:text-xl font-medium"
+          >
+            {row.text}
+          </a>
         </div>
       ))}
     </div>

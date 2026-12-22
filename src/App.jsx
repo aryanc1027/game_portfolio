@@ -11,10 +11,13 @@ import { Canvas } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { Suspense } from 'react';
 import { Experience } from './components/Experience';
+import { CAMERA_DISTANCE, CAMERA_HEIGHT } from './components/hubCamera';
 import { LoadingIntro } from './components/LoadingIntro';
 import { HubHud } from './components/HubHud';
 import { VerticalNavbar } from './components/VerticalNavbar';
 import { HorizontalNavbar } from './components/HorizonalNavbar.jsx';
+import { CampBackdrop } from './scenes/CampBackdrop';
+import { sectionIndexOf } from './navigation';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
@@ -40,15 +43,16 @@ export const Controls = {
 
 function AppContent() {
   const location = useLocation();
+  // Start at the follow camera's resting framing so the hub opens centered on the player.
   const [cameraSettings, setCameraSettings] = useState({
-    position: [0, 20, window.innerWidth < 768 ? 20 : 14],
+    position: [0, CAMERA_HEIGHT, CAMERA_DISTANCE],
     fov: window.innerWidth < 768 ? 50 : 42
   });
 
   useEffect(() => {
     const handleResize = () => {
       setCameraSettings({
-        position: [0, 20, window.innerWidth < 768 ? 20 : 14],
+        position: [0, CAMERA_HEIGHT, CAMERA_DISTANCE],
         fov: window.innerWidth < 768 ? 50 : 42
       });
     };
@@ -69,16 +73,19 @@ function AppContent() {
     []
   );
 
+  const sectionStop = sectionIndexOf(location.pathname);
+
   return (
     <>
       <Navbar pathname={location.pathname} />
-      <Suspense fallback={<div className="min-h-[100dvh] bg-[#1a1f35]" />}>
+      {sectionStop >= 0 && <CampBackdrop stop={sectionStop} />}
+      <Suspense fallback={<div className="min-h-[100dvh]" />}>
         <Routes>
           <Route
             path="/"
             element={
               <KeyboardControls map={map}>
-                <Canvas camera={cameraSettings} dpr={[1, 1.5]}>
+                <Canvas camera={cameraSettings} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
                   <color attach="background" args={['#2a2f45']} />
                   <Suspense fallback={null}>
                     <Physics>

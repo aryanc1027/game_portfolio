@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { usePageStore } from '../store';
-import { HIDDEN_LANTERNS } from './CampActivities';
+import { HIDDEN_LANTERNS } from './campLanterns';
 
 const MESSAGE_VISIBLE_MS = 2500;
 

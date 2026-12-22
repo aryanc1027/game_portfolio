@@ -35,7 +35,7 @@ export const VerticalNavbar = () => {
     <nav className="fixed top-0 right-0 z-[100] p-6">
       <div className="flex justify-end items-center">
         <button
-          className="md:hidden text-white focus:outline-none flex flex-col gap-1.5 bg-transparent border-none p-0 mr-0 mt-2 z-[101]"
+          className="nav-toggle md:hidden text-white flex flex-col gap-1.5 bg-transparent border-none p-0 mr-0 mt-2 z-[101]"
           onClick={toggleMenu}
           style={{ background: 'none' }}
         >
@@ -56,17 +56,17 @@ export const VerticalNavbar = () => {
       <div 
         className={`${
           isMenuOpen ? 'block' : 'hidden'
-        } md:block fixed md:static top-0 left-0 w-screen h-screen md:w-auto md:h-auto bg-[#1a1f35] md:bg-transparent z-[90] flex items-center justify-center`}
+        } md:block fixed md:static top-0 left-0 w-screen h-screen md:w-auto md:h-auto bg-[var(--camp-night)] md:bg-transparent z-[90] flex items-center justify-center`}
       >
         <ul className="list-none p-0 m-0 space-y-6 md:space-y-2 md:flex md:flex-col md:gap-4">
           {sections.map((section) => (
             <li key={section.path} className="my-1">
               <Link
                 to={section.path}
-                className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
+                className="nav-link text-2xl md:text-xl"
                 onClick={toggleMenu}
               >
-                {section.label} {section.icon}
+                {section.label}
               </Link>
             </li>
           ))}

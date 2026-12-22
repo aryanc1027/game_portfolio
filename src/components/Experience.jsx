@@ -59,6 +59,8 @@ export const Experience = () => {
         {getTimeBasedGreeting()}
         <meshStandardMaterial color={'white'} opacity={0.6} transparent />
       </Text>
+      {/* Outside the offset group: these mix physics bodies with plain meshes placed in physics coordinates. */}
+      <CampActivities />
       <group position-y={-1}>
         {/* FLOOR */}
         <RigidBody colliders={false} type="fixed" name="void">
@@ -89,7 +91,6 @@ export const Experience = () => {
         </RigidBody>
 
         <HubTerrain onEnterGate={() => navigate('/play')} />
-        <CampActivities />
 
         {/* CHARACTER */}
         <CharacterController />

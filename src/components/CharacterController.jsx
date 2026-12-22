@@ -3,9 +3,10 @@ import { useFrame } from '@react-three/fiber';
 import { CapsuleCollider, RigidBody, vec3 } from '@react-three/rapier';
 import { useRef, useState, useEffect } from 'react';
 import { Controls } from '../App';
-import { pageStates, usePageStore } from '../store';
+import { usePageStore } from '../store';
 import Character from './Character';
 import { PLAYER_BODY_NAME } from './bodyNames';
+import { CAMERA_DISTANCE, CAMERA_HEIGHT } from './hubCamera';
 import * as THREE from 'three';
 
 const JUMP_FORCE = 0.5;
@@ -34,11 +35,10 @@ export const CharacterController = () => {
   const [touchDirection, setTouchDirection] = useState({ x: 0, z: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
-  const { characterState, setCharacterState, currentPage, hasMoved, markMoved } = usePageStore(
+  const { characterState, setCharacterState, hasMoved, markMoved } = usePageStore(
     (state) => ({
       characterState: state.characterState,
       setCharacterState: state.setCharacterState,
-      currentPage: state.currentPage,
       hasMoved: state.hasMoved,
       markMoved: state.markMoved,
     })
@@ -195,8 +195,8 @@ export const CharacterController = () => {
 
     targetCameraPosition.set(
       characterWorldPosition.x,
-      currentPage === pageStates.CONTENT ? 6 : 0,
-      characterWorldPosition.z + 14
+      CAMERA_HEIGHT,
+      characterWorldPosition.z + CAMERA_DISTANCE
     );
     state.camera.position.lerp(targetCameraPosition, delta * 2);
 

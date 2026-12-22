@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { sections } from '../navigation';
+import { ToriiMark } from './ToriiMark';
 
 // Scrolling down past this point tucks the bar away; scrolling up brings it back.
 const HIDE_AFTER_PX = 80;
@@ -10,7 +11,6 @@ const SectionLink = ({ section, isActive, className = '' }) => (
     to={section.path}
     aria-current={isActive ? 'page' : undefined}
     className={`nav-link ${isActive ? 'nav-link--active' : ''} ${className}`}
-    style={{ '--accent': section.accent }}
   >
     {section.label}
   </Link>
@@ -44,9 +44,10 @@ export const HorizontalNavbar = () => {
   }, []);
 
   return (
-    <nav className={`site-nav ${isScrolledAway && !isMenuOpen ? 'site-nav--hidden' : ''} fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[#0b0d1c]/85 border-b border-white/10`}>
+    <nav className={`site-nav ${isScrolledAway && !isMenuOpen ? 'site-nav--hidden' : ''} fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[var(--camp-night)]/90 border-b border-[var(--stone)]/10`}>
       <div className="flex justify-between items-center w-full relative z-[102]">
-        <Link to="/" className="text-white text-base sm:text-lg font-bold hover:text-[#c4b5fd] no-underline">
+        <Link to="/" className="nav-brand text-base sm:text-lg" title="Back to camp">
+          <ToriiMark />
           Aryan Choudhary
         </Link>
         <div className="hidden md:flex gap-1 lg:gap-2">
@@ -55,7 +56,7 @@ export const HorizontalNavbar = () => {
           ))}
         </div>
         <button
-          className="md:hidden text-white focus:outline-none flex flex-col gap-1.5 border-none p-0 z-[102]"
+          className="nav-toggle md:hidden text-white flex flex-col gap-1.5 border-none p-0 z-[102]"
           onClick={() => setIsMenuOpen((open) => !open)}
           style={{ background: 'none' }}
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -77,7 +78,7 @@ export const HorizontalNavbar = () => {
       </div>
       <div className={`${isMenuOpen ? 'flex' : 'hidden'} site-nav__drawer md:hidden`}>
         <Link to="/" className="nav-link text-2xl">
-          Home
+          Camp
         </Link>
         {sections.map((section) => (
           <SectionLink

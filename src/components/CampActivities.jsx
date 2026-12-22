@@ -11,20 +11,11 @@ import {
 import { usePageStore } from '../store';
 import { BALL_BODY_NAME, PLAYER_BODY_NAME } from './bodyNames';
 import { GROUND_Y } from './HubTerrain';
+import { HIDDEN_LANTERNS } from './campLanterns';
 
 const isPlayer = ({ other }) => other.rigidBodyObject?.name === PLAYER_BODY_NAME;
 const isBall = ({ other }) => other.rigidBodyObject?.name === BALL_BODY_NAME;
 
-export const HIDDEN_LANTERNS = [
-  { id: 'west-field', position: [-12, 2] },
-  { id: 'front-left', position: [-6.5, 9] },
-  { id: 'front', position: [0, 11] },
-  { id: 'front-right', position: [7, 9.5] },
-  { id: 'east', position: [12, 2.5] },
-  { id: 'behind-van', position: [11.5, -9] },
-  { id: 'west', position: [-13, -4] },
-  { id: 'by-the-gate', position: [-4.5, -13.5] },
-];
 
 const LanternHunt = () => {
   const { foundLanternIds, findLantern, showHubMessage } = usePageStore((state) => ({
@@ -83,12 +74,64 @@ const BALL_RADIUS = 0.4;
 const KICK_SPEED = 7;
 const KICK_LIFT = 1.2;
 const MAX_ROLL_DISTANCE = 12;
-const GOAL_X = -15;
-const GOAL_Z = 4;
-const GOAL_HALF_WIDTH = 2;
-const GOAL_HEIGHT = 1.4;
-const GOAL_DEPTH = 0.9;
+const GATE_X = -15;
+const GATE_Z = 4;
+const GATE_HALF_WIDTH = 1.8;
+const GATE_HEIGHT = 2;
+const POST_RADIUS = 0.1;
 const RESET_AFTER_GOAL_MS = 1200;
+const SHADOW_FADE_HEIGHT = 2;
+
+const TORII_RED = '#e0564f';
+const TORII_BEAM = '#3b2f36';
+
+// A temari: cream thread ball wrapped in colored bands.
+const TemariBall = () => (
+  <>
+    <mesh>
+      <sphereGeometry args={[BALL_RADIUS, 24, 24]} />
+      <meshStandardMaterial color="#f1e6d0" roughness={0.8} />
+    </mesh>
+    <mesh rotation-x={Math.PI / 2}>
+      <torusGeometry args={[BALL_RADIUS, 0.035, 8, 40]} />
+      <meshStandardMaterial color={TORII_RED} roughness={0.7} />
+    </mesh>
+    {[0, Math.PI / 2].map((angle) => (
+      <mesh key={angle} rotation-y={angle}>
+        <torusGeometry args={[BALL_RADIUS, 0.03, 8, 40]} />
+        <meshStandardMaterial color="#5f7d68" roughness={0.7} />
+      </mesh>
+    ))}
+  </>
+);
+
+// A small torii to kick the ball through, echoing the gate behind the stage.
+const KickGate = () => {
+  const spanZ = GATE_HALF_WIDTH * 2;
+
+  return (
+    <group position={[GATE_X, GROUND_Y, GATE_Z]}>
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[0, GATE_HEIGHT / 2, side * GATE_HALF_WIDTH]}>
+          <cylinderGeometry args={[POST_RADIUS * 0.85, POST_RADIUS, GATE_HEIGHT, 12]} />
+          <meshStandardMaterial color={TORII_RED} roughness={0.6} />
+        </mesh>
+      ))}
+      <mesh position-y={GATE_HEIGHT * 0.72}>
+        <boxGeometry args={[0.12, 0.12, spanZ + 0.3]} />
+        <meshStandardMaterial color={TORII_RED} roughness={0.6} />
+      </mesh>
+      <mesh position-y={GATE_HEIGHT + 0.02}>
+        <boxGeometry args={[0.2, 0.14, spanZ + 0.5]} />
+        <meshStandardMaterial color={TORII_RED} roughness={0.6} />
+      </mesh>
+      <mesh position-y={GATE_HEIGHT + 0.15}>
+        <boxGeometry args={[0.26, 0.12, spanZ + 0.9]} />
+        <meshStandardMaterial color={TORII_BEAM} roughness={0.6} />
+      </mesh>
+    </group>
+  );
+};
 
 const BallGame = () => {
   const { scoreGoal, showHubMessage } = usePageStore((state) => ({
@@ -96,6 +139,7 @@ const BallGame = () => {
     showHubMessage: state.showHubMessage,
   }));
   const ball = useRef();
+  const shadow = useRef();
   const isResetting = useRef(false);
 
   const resetBall = () => {
@@ -106,8 +150,13 @@ const BallGame = () => {
   };
 
   useFrame(() => {
-    if (!ball.current || isResetting.current) return;
+    if (!ball.current) return;
     const { x, y, z } = ball.current.translation();
+    const heightAboveGround = Math.max(0, y - BALL_RADIUS - GROUND_Y);
+    shadow.current.position.set(x, GROUND_Y + 0.01, z);
+    shadow.current.material.opacity = 0.35 * Math.max(0, 1 - heightAboveGround / SHADOW_FADE_HEIGHT);
+
+    if (isResetting.current) return;
     const rollDistance = Math.hypot(x - BALL_START[0], z - BALL_START[2]);
     if (y < GROUND_Y - 5 || rollDistance > MAX_ROLL_DISTANCE) resetBall();
   });
@@ -127,14 +176,13 @@ const BallGame = () => {
   };
 
   const handleGoal = (payload) => {
-    if (!isBall(payload) || isResetting.current) return;
+    const isGoingThroughFront = ball.current.linvel().x < 0;
+    if (!isBall(payload) || isResetting.current || !isGoingThroughFront) return;
     isResetting.current = true;
     scoreGoal();
     showHubMessage('Goal!');
     setTimeout(resetBall, RESET_AFTER_GOAL_MS);
   };
-
-  const goalBackX = GOAL_X - GOAL_DEPTH;
 
   return (
     <>
@@ -148,60 +196,30 @@ const BallGame = () => {
         onCollisionEnter={kickBall}
       >
         <BallCollider args={[BALL_RADIUS]} density={0.25} restitution={0.6} friction={0.8} />
-        <mesh>
-          <sphereGeometry args={[BALL_RADIUS, 24, 24]} />
-          <meshStandardMaterial color="#f5f3ff" roughness={0.5} />
-        </mesh>
-        <mesh rotation-x={Math.PI / 2}>
-          <torusGeometry args={[BALL_RADIUS, 0.04, 8, 32]} />
-          <meshStandardMaterial color="#9e69da" />
-        </mesh>
+        <TemariBall />
       </RigidBody>
+      <mesh ref={shadow} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[BALL_RADIUS * 1.1, 24]} />
+        <meshBasicMaterial color="#141830" transparent opacity={0.35} depthWrite={false} />
+      </mesh>
 
       <RigidBody type="fixed" colliders={false}>
         {[-1, 1].map((side) => (
           <CylinderCollider
             key={side}
-            args={[GOAL_HEIGHT / 2, 0.08]}
-            position={[GOAL_X, GROUND_Y + GOAL_HEIGHT / 2, GOAL_Z + side * GOAL_HALF_WIDTH]}
-          />
-        ))}
-        <CuboidCollider
-          args={[0.05, GOAL_HEIGHT / 2, GOAL_HALF_WIDTH]}
-          position={[goalBackX, GROUND_Y + GOAL_HEIGHT / 2, GOAL_Z]}
-        />
-        {[-1, 1].map((side) => (
-          <CuboidCollider
-            key={side}
-            args={[GOAL_DEPTH / 2, GOAL_HEIGHT / 2, 0.05]}
-            position={[GOAL_X - GOAL_DEPTH / 2, GROUND_Y + GOAL_HEIGHT / 2, GOAL_Z + side * GOAL_HALF_WIDTH]}
+            args={[GATE_HEIGHT / 2, POST_RADIUS]}
+            position={[GATE_X, GROUND_Y + GATE_HEIGHT / 2, GATE_Z + side * GATE_HALF_WIDTH]}
           />
         ))}
       </RigidBody>
       <RigidBody type="fixed" colliders={false} onIntersectionEnter={handleGoal}>
         <CuboidCollider
-          args={[GOAL_DEPTH / 2 - 0.1, GOAL_HEIGHT / 2, GOAL_HALF_WIDTH - 0.1]}
-          position={[GOAL_X - GOAL_DEPTH / 2, GROUND_Y + GOAL_HEIGHT / 2, GOAL_Z]}
+          args={[0.15, GATE_HEIGHT * 0.36, GATE_HALF_WIDTH - POST_RADIUS - 0.05]}
+          position={[GATE_X - 0.3, GROUND_Y + GATE_HEIGHT * 0.36, GATE_Z]}
           sensor
         />
       </RigidBody>
-
-      <group position={[GOAL_X, GROUND_Y, GOAL_Z]}>
-        {[-1, 1].map((side) => (
-          <mesh key={side} position={[0, GOAL_HEIGHT / 2, side * GOAL_HALF_WIDTH]}>
-            <cylinderGeometry args={[0.08, 0.08, GOAL_HEIGHT, 12]} />
-            <meshStandardMaterial color="#f5f3ff" />
-          </mesh>
-        ))}
-        <mesh position-y={GOAL_HEIGHT} rotation-x={Math.PI / 2}>
-          <cylinderGeometry args={[0.08, 0.08, GOAL_HALF_WIDTH * 2 + 0.16, 12]} />
-          <meshStandardMaterial color="#f5f3ff" />
-        </mesh>
-        <mesh position={[-GOAL_DEPTH, GOAL_HEIGHT / 2, 0]}>
-          <boxGeometry args={[0.04, GOAL_HEIGHT, GOAL_HALF_WIDTH * 2]} />
-          <meshStandardMaterial color="#c4b5fd" transparent opacity={0.35} />
-        </mesh>
-      </group>
+      <KickGate />
     </>
   );
 };
@@ -213,7 +231,7 @@ const CAMPERS = [
   },
   {
     position: [-10.21, -7.06],
-    line: 'There is a ball and goal past the steps on this side. The gate behind the stage leads to Lantern Run.',
+    line: 'Kick the ball through the little gate past the steps on this side. The big gate behind the stage leads to Lantern Run.',
   },
 ];
 

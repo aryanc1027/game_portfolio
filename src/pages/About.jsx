@@ -6,7 +6,6 @@ import {
 import 'react-vertical-timeline-component/style.min.css';
 import { experiences } from '../constants/index';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
-import { SakuraPetals } from '../scenes/SakuraPetals';
 
 const logosThatFillTheIcon = new Set(['CERN', 'Plaid']);
 
@@ -21,24 +20,15 @@ const CompanyIcon = ({ experience }) =>
     </div>
   );
 
-const SakuraBackdrop = () => (
-  <>
-    <div className="absolute inset-0 sakura-sky" />
-    <div className="absolute inset-x-0 bottom-0 h-[35vh] sakura-hills" />
-    <SakuraPetals />
-  </>
-);
-
 export const About = () => (
-  <SectionLayout path="/about" backdrop={<SakuraBackdrop />}>
+  <SectionLayout path="/about">
     <SectionHeading
-      eyebrow="About"
       title="Hey there! I'm Aryan Choudhary"
       subtitle="Computer Science and Applied Mathematics double major at UNC Chapel Hill. Here's where I've worked, newest first."
     />
 
     <div className="max-w-7xl mx-auto">
-      <VerticalTimeline lineColor="rgba(255, 255, 255, 0.35)">
+      <VerticalTimeline lineColor="rgba(217, 212, 230, 0.3)">
         {experiences.map((experience) => (
           <VerticalTimelineElement
             key={experience.company_name}
@@ -46,20 +36,20 @@ export const About = () => (
             dateClassName="timeline-date"
             iconStyle={{
               background: 'white',
-              boxShadow: '0 0 0 4px var(--accent)',
+              boxShadow: '0 0 0 3px var(--torii)',
             }}
             contentStyle={{
-              background: 'rgba(15, 23, 42, 0.86)',
-              borderRadius: '12px',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)',
+              background: 'rgba(26, 31, 53, 0.9)',
+              borderRadius: '10px',
+              border: '1px solid rgba(217, 212, 230, 0.14)',
+              boxShadow: 'none',
             }}
-            contentArrowStyle={{ borderRight: '7px solid rgba(15, 23, 42, 0.86)' }}
+            contentArrowStyle={{ borderRight: '7px solid rgba(26, 31, 53, 0.9)' }}
             icon={<CompanyIcon experience={experience} />}
           >
             <div className="text-white text-left space-y-3">
               <h3 className="text-lg sm:text-xl font-semibold">{experience.title}</h3>
-              <p className="font-medium text-[var(--accent)] text-sm sm:text-base">
+              <p className="font-medium text-[var(--torii-text)] text-sm sm:text-base">
                 {experience.company_name}
               </p>
               {experience.points.length > 0 && (
@@ -67,7 +57,7 @@ export const About = () => (
                   {experience.points.map((point) => (
                     <li
                       key={point}
-                      className="text-xs sm:text-sm text-white/75 pl-3 sm:pl-4 border-l border-white/25 leading-relaxed"
+                      className="text-xs sm:text-sm text-[var(--stone)] pl-3 sm:pl-4 border-l border-[var(--torii)]/40 leading-relaxed"
                     >
                       {point}
                     </li>
