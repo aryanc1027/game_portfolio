@@ -39,14 +39,8 @@ const Contact = () => (
 
     <article className="postcard">
       <div className="postcard__note">
-        <p>
-          Thanks for walking around camp. I'm a software engineer at Plaid on the Intelligent
-          Tooling team.
-        </p>
-        <p>
-          I'm always happy to talk about developer tools, 3D on the web, or whatever you're
-          building. Email is the fastest way to reach me.
-        </p>
+        <p>Found all eight lanterns? Let me know. Didn't? Let me know anyway.</p>
+        <p>I build AI tools for engineers at Plaid. Write about work, three.js, or anything else.</p>
         <p className="postcard__signature">Aryan</p>
       </div>
 
