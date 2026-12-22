@@ -39,12 +39,12 @@ export const About = () => (
               boxShadow: '0 0 0 3px var(--torii)',
             }}
             contentStyle={{
-              background: 'rgba(26, 31, 53, 0.9)',
+              background: '#1c2139',
               borderRadius: '10px',
               border: '1px solid rgba(217, 212, 230, 0.14)',
               boxShadow: 'none',
             }}
-            contentArrowStyle={{ borderRight: '7px solid rgba(26, 31, 53, 0.9)' }}
+            contentArrowStyle={{ borderRight: '7px solid #1c2139' }}
             icon={<CompanyIcon experience={experience} />}
           >
             <div className="text-white text-left space-y-3">
@@ -57,7 +57,7 @@ export const About = () => (
                   {experience.points.map((point) => (
                     <li
                       key={point}
-                      className="text-xs sm:text-sm text-[var(--stone)] pl-3 sm:pl-4 border-l border-[var(--torii)]/40 leading-relaxed"
+                      className="text-xs sm:text-sm text-[var(--stone)] pl-3 sm:pl-4 border-l border-[rgba(224,86,79,0.4)] leading-relaxed"
                     >
                       {point}
                     </li>

@@ -15,7 +15,7 @@ const Contact = () => (
       subtitle="I work on Intelligent Tooling at Plaid. Email is the fastest way to reach me."
     />
 
-    <div className="section-card max-w-2xl mx-auto px-6 sm:px-8 py-2 text-left" data-perch>
+    <div className="section-card max-w-2xl mx-auto px-6 sm:px-8 py-2 text-left">
       {contactRows.map((row) => (
         <div key={row.label} className="contact-row">
           <span className="text-[var(--stone)] text-base">{row.label}</span>

@@ -44,7 +44,7 @@ export const HorizontalNavbar = () => {
   }, []);
 
   return (
-    <nav className={`site-nav ${isScrolledAway && !isMenuOpen ? 'site-nav--hidden' : ''} fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[var(--camp-night)]/90 border-b border-[var(--stone)]/10`}>
+    <nav className={`site-nav ${isScrolledAway && !isMenuOpen ? 'site-nav--hidden' : ''} fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[rgba(26,31,53,0.92)]`}>
       <div className="flex justify-between items-center w-full relative z-[102]">
         <Link to="/" className="nav-brand text-base sm:text-lg" title="Back to camp">
           <ToriiMark />

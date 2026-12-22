@@ -5,6 +5,7 @@ import { HIDDEN_LANTERNS } from '../components/campLanterns';
 import { ToriiMark } from '../components/ToriiMark';
 
 const Bird = lazy(() => import('../models/Bird'));
+const Monster = lazy(() => import('../models/Monster'));
 
 // One panorama behind every section page. Each page is a further stop along the ridge,
 // so moving through the nav walks away from camp while the evening turns to night.
@@ -60,23 +61,22 @@ const LanternPosts = () => {
   ));
 };
 
-// Above the page content (pointer-events off) so the bird can stand on the card instead of behind it.
-const ContactBird = () => (
-  <div className="camp-foreground">
+// inFront puts the model above the page content; clicks still pass through to the links.
+const ModelLayer = ({ inFront = false, children }) => (
+  <div className={inFront ? 'camp-foreground' : 'absolute inset-0'}>
     <Canvas
       dpr={[1, 1.5]}
       style={{ pointerEvents: 'none' }}
-      orthographic
-      camera={{ zoom: window.innerWidth < 768 ? 30 : 50, position: [0, 0, 100], near: 0.1, far: 1000 }}
-    >
+      orthographic camera={{ zoom: window.innerWidth < 768 ? 30 : 50, position: [0, 0, 100], near: 0.1, far: 1000 }}>
       <Suspense fallback={null}>
         <directionalLight position={[-1, 5, 2]} intensity={1.5} />
         <ambientLight intensity={0.5} />
-        <Bird />
+        {children}
       </Suspense>
     </Canvas>
   </div>
 );
+
 
 export const CampBackdrop = ({ stop }) => (
   <>
@@ -106,7 +106,16 @@ export const CampBackdrop = ({ stop }) => (
           <Tent />
         </div>
       </div>
+      {stop === 3 && (
+        <ModelLayer>
+          <Bird />
+        </ModelLayer>
+      )}
     </div>
-    {stop === 3 && <ContactBird />}
+    {stop === 1 && (
+      <ModelLayer inFront>
+        <Monster />
+      </ModelLayer>
+    )}
   </>
 );

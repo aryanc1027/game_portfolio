@@ -19,7 +19,7 @@ export const Projects = () => (
           className="section-card section-card--interactive group p-5 sm:p-6 flex flex-col no-underline"
         >
           <div className="mb-4">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-md border border-[var(--stone)]/20 bg-[var(--camp-dusk)] flex justify-center items-center">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-md border border-[rgba(217,212,230,0.2)] bg-[var(--camp-dusk)] flex justify-center items-center">
               <img src={project.iconUrl} alt="" className="w-1/2 h-1/2 object-contain" />
             </div>
           </div>
