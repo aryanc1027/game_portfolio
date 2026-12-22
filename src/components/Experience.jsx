@@ -9,11 +9,15 @@ import { Bubble } from './Bubble';
 import { Stage } from './Stage';
 import { HubTerrain } from './HubTerrain';
 import { CampActivities } from './CampActivities';
-import { useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
+import { usePageStore } from '../store';
+import { BirdRescue } from './BirdRescue';
 import { useNavigate } from 'react-router-dom';
 
 export const Experience = () => {
   const navigate = useNavigate();
+  const playerBody = useRef();
+  const isIntroComplete = usePageStore((state) => state.isIntroComplete);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,6 +65,12 @@ export const Experience = () => {
       </Text>
       {/* Outside the offset group: these mix physics bodies with plain meshes placed in physics coordinates. */}
       <CampActivities />
+      {/* Loaded after the intro so the bird does not slow the first load. */}
+      {isIntroComplete && (
+        <Suspense fallback={null}>
+          <BirdRescue playerBody={playerBody} />
+        </Suspense>
+      )}
       <group position-y={-1}>
         {/* FLOOR */}
         <RigidBody colliders={false} type="fixed" name="void">
@@ -93,7 +103,7 @@ export const Experience = () => {
         <HubTerrain onEnterGate={() => navigate('/play')} />
 
         {/* CHARACTER */}
-        <CharacterController />
+        <CharacterController bodyRef={playerBody} />
 
         {/* NAVIGATION */}
         <Bubble />

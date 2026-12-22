@@ -28,7 +28,7 @@ const cameraDirection = new THREE.Vector3();
 const cameraPosition = new THREE.Vector3();
 const lookAt = new THREE.Vector3();
 
-export const CharacterController = () => {
+export const CharacterController = ({ bodyRef }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [touchStart, setTouchStart] = useState({ x: 0, z: 0 });
   const [touchMove, setTouchMove] = useState({ x: 0, z: 0 });
@@ -207,6 +207,10 @@ export const CharacterController = () => {
     lookAt.lerpVectors(currentLookAt, targetLookAt, delta * 2);
     state.camera.lookAt(lookAt);
   });
+
+  useEffect(() => {
+    if (bodyRef) bodyRef.current = rigidbody.current;
+  }, [bodyRef]);
 
   const resetPosition = () => {
     rigidbody.current.setTranslation(vec3({ x: 0, y: 0, z: 0 }));

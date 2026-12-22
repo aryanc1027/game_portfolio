@@ -10,7 +10,7 @@ const OFFSCREEN_MARGIN = 3;
 const FOOT_LINE = 0;
 
 // Paces back and forth along the bottom of the screen, turning around off-screen.
-export function Monster({ size = 0.12 }) {
+export function Monster({ size = 0.18 }) {
   const monsterRef = useRef();
   const direction = useRef(1);
   const { scene, animations } = useGLTF(monsterScene);
