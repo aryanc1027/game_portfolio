@@ -4,43 +4,20 @@ import {
   CylinderCollider,
   RigidBody,
 } from '@react-three/rapier';
-import { usePageStore } from '../store';
 import { CharacterController } from './CharacterController';
 import { Bubble } from './Bubble';
 import { Stage } from './Stage';
-import { useState, useEffect, useRef } from 'react';
+import { HubTerrain } from './HubTerrain';
+import { CampActivities } from './CampActivities';
+import { Suspense, useEffect, useRef } from 'react';
+import { usePageStore } from '../store';
+import { BirdRescue } from './BirdRescue';
+import { useNavigate } from 'react-router-dom';
 
 export const Experience = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const { currentSection, hasPlayerMoved, setHasPlayerMoved } = usePageStore((state) => ({
-    currentSection: state.activeSection,
-    hasPlayerMoved: state.hasPlayerMoved,
-    setHasPlayerMoved: state.setHasPlayerMoved
-  }));
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      const movementKeys = [
-        'w',
-        'a',
-        's',
-        'd',
-        'ArrowUp',
-        'ArrowDown',
-        'ArrowLeft',
-        'ArrowRight',
-        'Space',
-      ];
-      const key = e.key.startsWith('Arrow') ? e.key : e.key.toLowerCase();
-      if (movementKeys.includes(key)) {
-        setHasPlayerMoved(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [setHasPlayerMoved]);
-
+  const navigate = useNavigate();
+  const playerBody = useRef();
+  const isIntroComplete = usePageStore((state) => state.isIntroComplete);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,16 +30,6 @@ export const Experience = () => {
       window.removeEventListener('resize', handleScroll);
       document.body.style.overflow = 'auto';
     };
-  }, []);
-
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const getTimeBasedGreeting = () => {
@@ -83,31 +50,9 @@ export const Experience = () => {
       <directionalLight
         position={[5, 5, 5]}
         intensity={0.3}
-        castShadow
         color={'#9e69da'}
       />
 
-      {/* Movement Prompt */}
-      {!hasPlayerMoved && currentSection === 'portfolio' && (
-        <Text
-          position={[0, 3, -3]}
-          fontSize={window.innerWidth < 768 ? 0.25 : 0.4}
-          font="./fonts/Poppins-ExtraBold.ttf"
-        >
-          {window.innerWidth < 768
-            ? 'Hold Screen & Drag to Move'
-            : 'Use WASD or Arrow Keys to Move'}
-          <meshStandardMaterial color={'black'} opacity={1} transparent />
-          <Text
-            position={[0, -0.4, 0]}
-            fontSize={window.innerWidth < 768 ? 0.17 : 0.27}
-            font="./fonts/Poppins-ExtraBold.ttf"
-          >
-            Run into the bubbles to explore
-            <meshStandardMaterial color={'white'} opacity={1} transparent />
-          </Text>
-        </Text>
-      )}
       {/* Time-based Greeting */}
       <Text
         position={[0, -0.92, 0]}
@@ -118,6 +63,14 @@ export const Experience = () => {
         {getTimeBasedGreeting()}
         <meshStandardMaterial color={'white'} opacity={0.6} transparent />
       </Text>
+      {/* Outside the offset group: these mix physics bodies with plain meshes placed in physics coordinates. */}
+      <CampActivities />
+      {/* Loaded after the intro so the bird does not slow the first load. */}
+      {isIntroComplete && (
+        <Suspense fallback={null}>
+          <BirdRescue playerBody={playerBody} />
+        </Suspense>
+      )}
       <group position-y={-1}>
         {/* FLOOR */}
         <RigidBody colliders={false} type="fixed" name="void">
@@ -147,8 +100,10 @@ export const Experience = () => {
           <CylinderCollider args={[1 / 2, 5]} />
         </RigidBody>
 
+        <HubTerrain onEnterGate={() => navigate('/play')} />
+
         {/* CHARACTER */}
-        <CharacterController />
+        <CharacterController bodyRef={playerBody} />
 
         {/* NAVIGATION */}
         <Bubble />

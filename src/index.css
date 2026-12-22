@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -32,46 +32,6 @@ a {
   color: white;
 }
 
-.menu,
-.scores {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.52);
-  background-size: 200px;
-  background-repeat: repeat;
-  backdrop-filter: blur(4px);
-  transition: all 1s ease-in-out;
-}
-
-/* FADE IN ANIMATION */
-.menu:not(.menu--hidden),
-.scores:not(.scores--hidden) {
-  animation: fadeIn 1s ease-in-out forwards;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.menu--hidden,
-.scores--hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
 button {
   background: rgb(215 186 223 / 60%);
   padding: 24px 42px;
@@ -89,42 +49,6 @@ button:hover {
   color: #000000b3;
 }
 
-.glass-card {
-  transition: all 0.3s ease;
-}
-
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.vertical-timeline-element {
-  margin: 2rem 0;
-}
-
-.vertical-timeline-element-date {
-  margin: 0;
-  padding: 1rem 2rem;
-  width: 200px;
-  text-align: center;
-  position: relative;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.vertical-timeline--two-columns .vertical-timeline-element-date {
-  position: absolute;
-  width: 200px;
-}
-
-.vertical-timeline-element:nth-child(even) .vertical-timeline-element-date {
-  left: calc(100% + 40px);
-}
-
-.vertical-timeline-element:nth-child(odd) .vertical-timeline-element-date {
-  right: calc(100% + 40px);
-}
-
 /* Mobile devices (portrait) */
 @media screen and (max-width: 480px) {
   body {
@@ -134,12 +58,6 @@ button:hover {
   button {
     padding: 16px 32px;
     font-size: 1.2rem;
-  }
-
-  .menu,
-  .scores {
-    gap: 12px;
-    background: rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -160,11 +78,6 @@ button:hover {
     font-size: larger;
   }
 
-  .menu,
-  .scores {
-    gap: 24px;
-  }
-
   button {
     padding: 24px 42px;
     font-size: 1.5rem;
@@ -172,11 +85,6 @@ button:hover {
 }
 
 @media screen and (max-height: 600px) {
-  .menu,
-  .scores {
-    gap: 8px;
-  }
-
   button {
     padding: 12px 24px;
     font-size: 1rem;
@@ -186,4 +94,856 @@ button:hover {
 * {
   box-sizing: border-box;
   max-width: 100vw;
+}
+
+/* ---------- Shared ---------- */
+
+:root {
+  --nav-height: 56px;
+
+  /* Camp palette, sampled from the hub scene. */
+  --camp-night: #1a1f35;
+  --camp-dusk: #2a2f45;
+  --torii: #e0564f;
+  --torii-text: #f4846f;
+  --stone: #d9d4e6;
+  --lantern: #ffd79a;
+  --accent: var(--torii);
+}
+
+body.has-fixed-nav {
+  padding-top: var(--nav-height);
+}
+
+/* ---------- Navigation ---------- */
+
+.site-nav {
+  height: var(--nav-height);
+  transition: transform 0.3s ease;
+}
+
+.site-nav--hidden {
+  transform: translateY(-100%);
+}
+
+.site-nav__drawer {
+  position: fixed;
+  left: 0;
+  top: var(--nav-height);
+  width: 100vw;
+  height: calc(100dvh - var(--nav-height));
+  z-index: 1100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: var(--camp-night);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-brand svg {
+  width: 22px;
+  fill: var(--torii);
+}
+
+.nav-brand:hover {
+  color: var(--stone);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-bottom: 2px solid transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: white;
+}
+
+.nav-link--active {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Section pages ---------- */
+
+.section-page {
+  color: white;
+}
+
+.section-enter {
+  animation: sectionEnter 0.3s ease-out both;
+}
+
+@keyframes sectionEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.section-heading h1,
+.section-heading p {
+  text-shadow: 0 2px 12px rgba(20, 24, 48, 0.6);
+}
+
+/* Opaque so the sun, hills, and torii never ghost through the text. */
+.section-card {
+  position: relative;
+  background: #1c2139;
+  border: 1px solid rgba(217, 212, 230, 0.14);
+  border-radius: 10px;
+  color: white;
+  transition: border-color 0.2s ease;
+}
+
+.section-card--interactive:hover,
+.section-card--interactive:focus-visible {
+  border-color: var(--torii);
+}
+
+.section-card--interactive:focus-visible,
+.nav-toggle:focus-visible,
+.nav-link:focus-visible,
+.nav-brand:focus-visible {
+  outline: 2px solid var(--torii-text);
+  outline-offset: 3px;
+}
+
+.source-link {
+  color: var(--torii-text);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.group:hover .source-link,
+.group:focus-visible .source-link {
+  text-decoration-color: currentColor;
+}
+
+.postcard {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 52rem;
+  margin: 0 auto;
+  background: #1c2139;
+  border: 1px solid rgba(217, 212, 230, 0.14);
+  border-radius: 10px;
+  color: white;
+  text-align: left;
+}
+
+.postcard__note {
+  padding: 28px 24px;
+  color: var(--stone);
+  line-height: 1.7;
+}
+
+.postcard__note p + p {
+  margin-top: 1rem;
+}
+
+.postcard__signature {
+  color: white;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.postcard__address {
+  position: relative;
+  padding: 96px 24px 32px;
+  border-top: 1px dashed rgba(217, 212, 230, 0.25);
+}
+
+@media (min-width: 768px) {
+  .postcard {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .postcard__note {
+    padding: 40px 36px;
+  }
+
+  .postcard__value {
+    font-size: 19px;
+  }
+
+  .postcard__address {
+    padding: 96px 36px 40px;
+    border-top: none;
+    border-left: 1px dashed rgba(217, 212, 230, 0.25);
+  }
+}
+
+/* Perforated edge: the radial tiles punch holes, the content-box layer refills the interior. */
+.postcard__stamp {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 80px;
+  padding: 5px;
+  background: var(--stone);
+  transform: rotate(4deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 4px, transparent 97%, #000) -5px -5px / 10px 10px;
+  mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 4px, transparent 97%, #000) -5px -5px / 10px 10px;
+}
+
+.postcard__stamp svg {
+  width: 36px;
+  fill: var(--torii);
+}
+
+.postcard__line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0 8px;
+  border-bottom: 1px solid rgba(217, 212, 230, 0.18);
+}
+
+.postcard__label {
+  color: rgba(217, 212, 230, 0.7);
+  font-size: 13px;
+}
+
+.postcard__value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.postcard__value a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.postcard__value:hover,
+.postcard__value a:hover {
+  color: var(--torii-text);
+}
+
+.postcard__line:has(a:hover) {
+  border-bottom-color: var(--torii-text);
+}
+
+.postcard__value:focus-visible,
+.postcard__value a:focus-visible,
+.postcard__copy:focus-visible {
+  outline: 2px solid var(--torii-text);
+  outline-offset: 3px;
+}
+
+.postcard .postcard__copy {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  background: transparent;
+  border: 1px solid rgba(217, 212, 230, 0.3);
+  border-radius: 4px;
+  color: var(--stone);
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.postcard .postcard__copy:hover {
+  background: transparent;
+  border-color: var(--torii-text);
+  color: var(--torii-text);
+}
+
+.hud-panel {
+  background: rgba(11, 13, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.skill-tile {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(217, 212, 230, 0.04);
+  border: 1px solid rgba(217, 212, 230, 0.12);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.skill-tile:hover {
+  border-color: var(--accent);
+}
+
+.skill-tile__label {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.skill-tile:hover .skill-tile__label {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .skill-tile__label {
+    opacity: 1;
+  }
+}
+
+/* Px, not rem: the root font size scales with the viewport, and the rail math must stay exact. */
+.trail {
+  --rail-x: 26px;
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.trail__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  grid-template-areas:
+    'marker date'
+    'marker card';
+  column-gap: 12px;
+  padding-bottom: 40px;
+}
+
+.trail__stop:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: var(--rail-x);
+  top: 22px;
+  height: 100%;
+  border-left: 2px dashed rgba(217, 212, 230, 0.28);
+}
+
+.trail__date {
+  grid-area: date;
+  padding: 10px 0;
+  text-align: left;
+  color: var(--stone);
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(20, 24, 48, 0.7);
+}
+
+.trail__marker {
+  grid-area: marker;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 3px var(--torii);
+  overflow: hidden;
+}
+
+.trail__card {
+  grid-area: card;
+  padding: 22px 24px;
+  text-align: left;
+}
+
+.trail__points {
+  margin-top: 14px;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--stone);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.trail__points li + li {
+  margin-top: 8px;
+}
+
+.trail__points li::marker {
+  color: var(--torii);
+}
+
+@media (min-width: 768px) {
+  .trail {
+    --rail-x: 240px;
+  }
+
+  .trail__stop {
+    grid-template-columns: 200px 80px 1fr;
+    grid-template-areas: 'date marker card';
+    column-gap: 0;
+    padding-bottom: 48px;
+  }
+
+  .trail__date {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .trail__card {
+    padding: 26px 30px;
+  }
+}
+
+/* ---------- Camp panorama ---------- */
+
+@property --sky-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2e2a4f;
+}
+
+@property --sky-horizon {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a86e86;
+}
+
+.camp-backdrop {
+  --pan-duration: 1.4s;
+  --pan-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: --sky-top var(--pan-duration) ease, --sky-horizon var(--pan-duration) ease;
+}
+
+/* Each nav stop is later in the evening: dusk at About, night by Contact. */
+.camp-backdrop[data-stop='0'] { --sky-top: #2e2a4f; --sky-horizon: #a86e86; --stars: 0; --land: 1; }
+.camp-backdrop[data-stop='1'] { --sky-top: #272846; --sky-horizon: #775a7f; --stars: 0.25; --land: 0.9; }
+.camp-backdrop[data-stop='2'] { --sky-top: #1f2340; --sky-horizon: #4b4672; --stars: 0.55; --land: 0.8; }
+.camp-backdrop[data-stop='3'] { --sky-top: #151930; --sky-horizon: #2f3152; --stars: 1; --land: 0.7; }
+
+.camp-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--sky-top) 35%, var(--sky-horizon) 100%);
+}
+
+.camp-stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, var(--stone), transparent),
+    radial-gradient(1px 1px at 50px 170px, #fff, transparent),
+    radial-gradient(1px 1px at 140px 180px, #fff, transparent);
+  background-size: 220px 220px;
+  opacity: var(--stars);
+  transition: opacity var(--pan-duration) ease;
+}
+
+.camp-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100vw + 3 * var(--pan));
+  max-width: none;
+  transform: translateX(calc(var(--stop) * var(--pan) * -1));
+  filter: brightness(var(--land));
+  transition: transform var(--pan-duration) var(--pan-ease), filter var(--pan-duration) ease;
+}
+
+.camp-layer--far { --pan: 5vw; height: 40vh; fill: #3f3b61; }
+.camp-layer--mid { --pan: 10vw; height: 30vh; fill: #4a6152; }
+.camp-layer--near { --pan: 24vw; height: 15vh; fill: var(--camp-dusk); }
+
+.camp-hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.camp-torii {
+  position: absolute;
+  left: 22vw;
+  bottom: 52%;
+  width: clamp(48px, 7vw, 96px);
+  fill: var(--torii);
+}
+
+.camp-foreground {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Fire and tent share one anchor so they never collide, whatever the viewport width. */
+.camp-site {
+  position: absolute;
+  left: 132vw;
+  bottom: 66%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.camp-tent {
+  width: clamp(80px, 10vw, 150px);
+  max-width: none;
+}
+
+.camp-tent__body { fill: #3a3550; }
+.camp-tent__door { fill: var(--lantern); opacity: 0.85; }
+
+.camp-layer--clouds { --pan: 3vw; top: 0; height: 100vh; fill: #5d5885; }
+
+.camp-cloud {
+  position: absolute;
+  max-width: none;
+  opacity: 0.75;
+}
+
+/* The sun sets and the moon rises as the stops move toward night. */
+.camp-sun,
+.camp-moon {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform var(--pan-duration) var(--pan-ease), opacity var(--pan-duration) ease;
+}
+
+.camp-sun {
+  left: 64vw;
+  bottom: 30vh;
+  width: clamp(70px, 8vw, 130px);
+  aspect-ratio: 1;
+  background: #f6b98a;
+  box-shadow: 0 0 60px 20px rgba(246, 185, 138, 0.25);
+  transform: translateY(var(--sun-drop));
+  opacity: var(--sun-opacity);
+}
+
+.camp-moon {
+  right: 14vw;
+  top: 12vh;
+  width: clamp(44px, 5vw, 80px);
+  aspect-ratio: 1;
+  background: #ece6f5;
+  box-shadow: inset -10px -6px 0 rgba(160, 150, 190, 0.35), 0 0 40px 8px rgba(236, 230, 245, 0.15);
+  transform: translateY(var(--moon-rise));
+  opacity: var(--moon-opacity);
+}
+
+@media (max-width: 640px) {
+  .camp-moon {
+    top: calc(var(--nav-height) + 6px);
+    right: 5vw;
+    width: 32px;
+  }
+}
+
+.camp-backdrop[data-stop='0'] { --sun-drop: 0vh; --sun-opacity: 1; --moon-rise: 40vh; --moon-opacity: 0; }
+.camp-backdrop[data-stop='1'] { --sun-drop: 14vh; --sun-opacity: 0.8; --moon-rise: 28vh; --moon-opacity: 0; }
+.camp-backdrop[data-stop='2'] { --sun-drop: 34vh; --sun-opacity: 0; --moon-rise: 12vh; --moon-opacity: 0.7; }
+.camp-backdrop[data-stop='3'] { --sun-drop: 34vh; --sun-opacity: 0; --moon-rise: 0vh; --moon-opacity: 1; }
+
+.camp-fire {
+  width: clamp(28px, 3.2vw, 52px);
+  max-width: none;
+}
+
+.camp-fire__log { fill: #4a3a3a; }
+.camp-fire__flame { fill: var(--torii); transform-box: fill-box; transform-origin: 50% 90%; }
+.camp-fire__core { fill: var(--lantern); transform-box: fill-box; transform-origin: 50% 90%; }
+
+/* Only flicker at the stops where the fire is on screen. */
+.camp-backdrop[data-stop='2'] .camp-fire__flame,
+.camp-backdrop[data-stop='3'] .camp-fire__flame { animation: campFlicker 1.6s ease-in-out infinite alternate; }
+.camp-backdrop[data-stop='2'] .camp-fire__core,
+.camp-backdrop[data-stop='3'] .camp-fire__core { animation: campFlicker 1.1s ease-in-out infinite alternate-reverse; }
+
+@keyframes campFlicker {
+  from { transform: scale(1, 1); }
+  to { transform: scale(0.92, 1.08); }
+}
+
+/* One post per hidden lantern in the hub; the ones found there are lit here. */
+.camp-post {
+  position: absolute;
+  bottom: 55%;
+  width: 4px;
+  height: 5vh;
+  background: #3a3f58;
+}
+
+.camp-post::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 10px;
+  height: 13px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #4a4f6a;
+}
+
+.camp-post--lit::before {
+  background: var(--lantern);
+  box-shadow: 0 0 14px 4px rgba(255, 215, 154, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-enter {
+    animation: none;
+  }
+
+  .camp-backdrop,
+  .camp-layer,
+  .camp-stars,
+  .camp-sun,
+  .camp-moon {
+    transition: none;
+  }
+
+  .camp-backdrop .camp-fire__flame,
+  .camp-backdrop .camp-fire__core {
+    animation: none;
+  }
+}
+
+/* ---------- Loading intro ---------- */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 120%, #2e2a4f 0%, var(--camp-night) 60%);
+  transition: opacity var(--fade-ms) ease-in-out;
+}
+
+.loading-screen--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-track {
+  position: relative;
+  width: min(320px, 80vw);
+  height: 90px;
+}
+
+.loading-torii {
+  position: absolute;
+  right: -10px;
+  bottom: 14px;
+  width: 52px;
+  fill: var(--torii);
+}
+
+.loading-runner {
+  position: absolute;
+  bottom: 14px;
+  transform: translateX(-50%);
+  transition: left 0.4s ease-out;
+}
+
+.loading-runner__body {
+  display: block;
+  width: 14px;
+  height: 22px;
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(180deg, #f3d2b3 0 35%, var(--stone) 35% 100%);
+  animation: loadingHop 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes loadingHop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.loading-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.loading-bar__fill {
+  height: 100%;
+  background: var(--torii);
+  transition: width 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-runner__body {
+    animation: none;
+  }
+}
+
+/* ---------- Lantern Run ---------- */
+
+.game-panel {
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 28px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(11, 13, 28, 0.86);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+
+.game-panel kbd,
+.hud-panel kbd {
+  font-family: inherit;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+.game-button {
+  padding: 12px 28px;
+  border-radius: 10px;
+  background: var(--lantern);
+  color: var(--camp-night);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.game-button:hover {
+  background: #ffe6bf;
+  color: var(--camp-night);
+}
+
+.game-chip {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(11, 13, 28, 0.7);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Campsite ---------- */
+
+.hub-toast {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(11, 13, 28, 0.82);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: hubToastIn 0.25s ease-out both;
+}
+
+@keyframes hubToastIn {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.speech-bubble {
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1f35;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  /* Anchor the bubble's tail, not its center, at the point above the camper's head. */
+  position: relative;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.speech-bubble--waiting {
+  display: flex;
+  gap: 4px;
+  padding: 9px 11px;
+}
+
+.speech-bubble--waiting span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1a1f35;
+  animation: waitingDot 1.2s ease-in-out infinite;
+}
+
+.speech-bubble--waiting span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.speech-bubble--waiting span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes waitingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-bubble--waiting span {
+    animation: none;
+    opacity: 0.6;
+  }
 }

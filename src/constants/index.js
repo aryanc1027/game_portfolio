@@ -35,8 +35,6 @@ import {
   linkedin,
   room,
   plane,
-  arrow,
-
 } from '../assets/icons';
 
 export const skills = [
@@ -44,163 +42,133 @@ export const skills = [
   {
     imageUrl: c,
     name: 'C',
-    type: 'Programming Language',
   },
   {
     imageUrl: csharp,
     name: 'C#',
-    type: 'Programming Language',
   },
   {
     imageUrl: java,
     name: 'Java',
-    type: 'Programming Language',
   },
   {
     imageUrl: php,
     name: 'PHP',
-    type: 'Programming Language',
   },
   {
     imageUrl: dart,
     name: 'Dart',
-    type: 'Programming Language',
   },
   {
     imageUrl: golang,
     name: 'Go',
-    type: 'Programming Language',
   },
   {
     imageUrl: javascript,
     name: 'JavaScript',
-    type: 'Frontend',
   },
   {
     imageUrl: typescript,
     name: 'TypeScript',
-    type: 'Frontend',
   },
   {
     imageUrl: python,
     name: 'Python',
-    type: 'Backend',
   },
   // Frontend
   {
     imageUrl: angular,
     name: 'Angular',
-    type: 'Frontend',
   },
   {
     imageUrl: dotnet,
     name: '.NET',
-    type: 'Backend',
   },
   {
     imageUrl: react,
     name: 'React',
-    type: 'Frontend',
   },
   {
     imageUrl: nextjs,
     name: 'Next.js',
-    type: 'Frontend',
   },
   {
     imageUrl: html,
     name: 'HTML',
-    type: 'Frontend',
   },
   {
     imageUrl: css,
     name: 'CSS',
-    type: 'Frontend',
   },
   {
     imageUrl: tailwindcss,
     name: 'Tailwind CSS',
-    type: 'Frontend',
   },
   // Backend & Databases
   {
     imageUrl: nodejs,
     name: 'Node.js',
-    type: 'Backend',
   },
   {
     imageUrl: fastapi,
     name: 'FastAPI',
-    type: 'Backend',
   },
   {
     imageUrl: sql,
     name: 'SQL',
-    type: 'Database',
   },
   {
     imageUrl: postgresql,
     name: 'PostgreSQL',
-    type: 'Database',
   },
   {
     imageUrl: mysql,
     name: 'MySQL',
-    type: 'Database',
   },
   {
     imageUrl: sqlalchemy,
     name: 'SQLAlchemy',
-    type: 'Database',
   },
   // DevOps & Cloud
   {
     imageUrl: docker,
     name: 'Docker',
-    type: 'DevOps',
   },
   {
     imageUrl: kubernetes,
     name: 'Kubernetes',
-    type: 'DevOps',
   },
   {
     imageUrl: aws,
     name: 'AWS',
-    type: 'Cloud',
   },
   {
     imageUrl: azure,
     name: 'Azure',
-    type: 'Cloud',
   },
   // Mobile Development
   {
     imageUrl: flutter,
     name: 'Flutter',
-    type: 'Mobile Development',
   },
   // Version Control
   {
     imageUrl: github,
     name: 'GitHub',
-    type: 'Version Control',
   },
 ];
 
 export const experiences = [
   {
-    title: 'Incoming Software Engineer',
+    title: 'Software Engineer',
     company_name: 'Plaid',
-    iconBg: 'white',
     icon: plaid,
-    date: 'July 2026',
-    points:[]
+    date: 'July 2026 - Present',
+    points: ['Internal AI and developer tooling for Plaid engineers: coding agents, MCP servers, and plugins.'],
   },
   {
     title: 'Software Engineering Intern',
     company_name: 'CERN',
-    iconBg: 'white',
     icon: cern,
     date: 'May 2025 - August 2025',
     points: [
@@ -214,7 +182,6 @@ export const experiences = [
   {
     title: 'Chief Technology Officer',
     company_name: 'Speedi Delivery',
-    iconBg: 'white',
     icon: speedi,
     date: 'June 2024 - Present',
     points: [
@@ -227,7 +194,6 @@ export const experiences = [
   {
     title: 'Software Engineering Intern',
     company_name: 'LPL Financial',
-    iconBg: 'white',
     icon: lpl,
     date: 'June 2024 - August 2024',
     points: [
@@ -239,7 +205,6 @@ export const experiences = [
   {
     title: 'Software Engineering Intern',
     company_name: 'IndustryApps',
-    iconBg: 'white',
     icon: industryapps,
     date: 'June 2023 - August 2023',
     points: [
@@ -252,7 +217,6 @@ export const experiences = [
 export const projects = [
   {
     iconUrl: brain,
-    theme: 'btn-back-blue',
     name: 'Synapse AI',
     description:
       'Developed a full-stack web application to enhance personalized learning by leveraging AI-powered flashcard generation from user-provided text or PDFs. The system enables users to improve retention and track progress dynamically, offering a seamless and secure learning experience.',
@@ -260,7 +224,6 @@ export const projects = [
   },
   {
     iconUrl: mood,
-    theme: 'btn-back-blue',
     name: 'MoodCast',
     description:
       'Developed a web application that combines weather data with music recommendations, creating a unique user experience. The application integrates the OpenWeatherMap API to fetch real-time weather information for any city globally, and the Spotify API to suggest playlists based on the current weather conditions..',
@@ -268,7 +231,6 @@ export const projects = [
   },
   {
     iconUrl: plane,
-    theme: 'btn-back-blue',
     name: 'TravelAI',
     description:
       'Built an AI-powered travel planning mobile app using React Native, integrating Firebase Authentication, Mapbox, Unsplashed, API Ninja, and the Google Gemini API\'s to provide personalized trip recommendations, real-time itinerary generation, and seamless cross-platform support.',
@@ -276,7 +238,6 @@ export const projects = [
   },
   {
     iconUrl: news,
-    theme: 'btn-back-blue',
     name: 'CS-XL',
     description:
       'Created a dynamic newsfeed system for the CS-XL website using Angular and TypeScript on the front-end, enabling users to view and interact with a stream of updates and content related to the university.',
@@ -284,7 +245,6 @@ export const projects = [
   },
   {
     iconUrl: camera,
-    theme: 'btn-back-blue',
     name: 'Image Processing Pipeline',
     description:
       'Engineered an image processing pipeline to convert raw camera images into high-quality, display-ready images through steps like linearization, white balancing, demosaicing, color correction, brightness adjustment, gamma encoding, and compression. Built a simple camera obscura for hands-on experience in computational imaging and digital photography.',
@@ -293,7 +253,6 @@ export const projects = [
 
   {
     iconUrl: linkedin,
-    theme: 'btn-back-blue',
     name: 'Linkedin Recruiter Web Scraper',
     description:
       'Developed a LinkedIn Recruiter Data Extraction platform using Python, integrating Playwright, Beautiful Soup, and Selenium for seamless data scraping. Implemented NLP for intelligent data formatting and utilized pandas for clear data presentation in Excel and SQL, streamlining recruitment insights.',
@@ -301,7 +260,6 @@ export const projects = [
   },
   {
     iconUrl: room,
-    theme: 'btn-back-blue',
     name: 'Personal Website (old)',
     description:
       'Designed a personal website using Three.js, Blender, and GSAP, featuring immersive 3D visuals, dynamic lighting, and interactive camera controls. Integrated HTML, CSS, and Node.js for seamless functionality and a user-friendly interface.',

@@ -1,11 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useAnimations, useGLTF } from '@react-three/drei';
+import { DoubleSide, MeshStandardMaterial } from 'three';
 import React from 'react';
 
-const birdScene = '/models/bird/bird.glb';
+const birdScene = '/models/bird/bird.min.glb';
 
-export function Bird() {
+// Flat pastel shading so the bird matches the toy-like hub models instead of its photoreal textures.
+const campMaterial = (color) =>
+  new MeshStandardMaterial({ color, flatShading: true, roughness: 0.9, side: DoubleSide });
+
+const BIRD_COLOR = '#c9b8e8';
+
+function Bird() {
   const birdRef = useRef();
   const { scene, animations } = useGLTF(birdScene);
   const { actions } = useAnimations(animations, birdRef);
@@ -15,12 +22,11 @@ export function Bird() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, []);
+    const material = campMaterial(BIRD_COLOR);
+    scene.traverse((object) => {
+      if (object.isMesh) object.material = material;
+    });
+  }, [scene]);
 
   const paths = [
     (time) => ({
@@ -68,7 +74,6 @@ export function Bird() {
     birdRef.current.position.y = path.y;
     birdRef.current.position.z = path.z;
 
-    //console.log('Bird position:', birdRef.current.position);
 
     const isMobile = window.innerWidth <= 768;
     if (isMobile) {
@@ -90,7 +95,6 @@ export function Bird() {
     } else {
       birdRef.current.position.x -= 0.045;
     }
-    //console.log('current position', birdRef.current.position.x);
   });
 
   return (

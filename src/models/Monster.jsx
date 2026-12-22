@@ -2,57 +2,41 @@ import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useAnimations, useGLTF } from '@react-three/drei';
 
-const monsterScene = '/models/monster/monster.glb';
+const monsterScene = '/models/monster/monster.min.glb';
 
-export function Monster() {
+const WALK_SPEED = 2;
+const OFFSCREEN_MARGIN = 3;
+const MONSTER_SIZE = 0.18;
+
+// Paces back and forth along the bottom of the screen, turning around off-screen.
+function Monster() {
   const monsterRef = useRef();
+  const direction = useRef(1);
   const { scene, animations } = useGLTF(monsterScene);
   const { actions } = useAnimations(animations, monsterRef);
-  const pathRef = useRef({
-    direction: 1,
-    speed: 0.035,
-    maxX: 10,
-    minX: -10,
-  });
-
-  // Update initial position for mobile users
-  const isMobile = window.innerWidth <= 768; // Example condition for mobile
-  const initialPositionX = isMobile ? -16 : -36; // Set initial position based on device
-  const turnAroundX = isMobile ? 15 : 37; // Set turn around position based on device
 
   useEffect(() => {
-    if (actions['Take 001']) {
-      actions['Take 001'].play();
-    }
+    actions['Take 001']?.play();
   }, [actions]);
 
-  useFrame(() => {
-    if (!monsterRef.current) return;
+  useFrame(({ size: viewport, camera }, delta) => {
+    const monster = monsterRef.current;
+    if (!monster) return;
 
-    monsterRef.current.position.x +=
-      pathRef.current.speed * pathRef.current.direction;
-   // console.log('monster position:', monsterRef.current.position.x);
+    const halfWidth = viewport.width / camera.zoom / 2;
+    const halfHeight = viewport.height / camera.zoom / 2;
+    monster.position.y = -halfHeight;
+    monster.position.x += WALK_SPEED * direction.current * delta;
 
-    // Update turn around conditions for mobile users
-    if (monsterRef.current.position.x >= turnAroundX) {
-      pathRef.current.direction = -1;
-      monsterRef.current.rotation.y = -Math.PI / 2;
-    } else if (monsterRef.current.position.x <= initialPositionX) {
-      pathRef.current.direction = 1;
-      monsterRef.current.rotation.y = Math.PI / 2;
-    }
-    //console.log(monsterRef.current.position.x);
+    if (monster.position.x > halfWidth + OFFSCREEN_MARGIN) direction.current = -1;
+    if (monster.position.x < -halfWidth - OFFSCREEN_MARGIN) direction.current = 1;
+    monster.rotation.y = (direction.current * Math.PI) / 2;
   });
 
   return (
-    <mesh
-      ref={monsterRef}
-      position={[initialPositionX, -6, 0]} // Update initial position
-      scale={[0.5, 0.5, 0.5]}
-      rotation={[0, Math.PI / 2, 0]}
-    >
+    <group ref={monsterRef} position={[-20, -8, 0]} scale={MONSTER_SIZE}>
       <primitive object={scene} />
-    </mesh>
+    </group>
   );
 }
 
