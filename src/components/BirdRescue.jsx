@@ -3,7 +3,6 @@ import { useFrame } from '@react-three/fiber';
 import { useAnimations, useGLTF } from '@react-three/drei';
 import { RigidBodyType } from '@dimforge/rapier3d-compat';
 import { DoubleSide, MeshStandardMaterial, QuadraticBezierCurve3, Vector3 } from 'three';
-import { usePageStore } from '../store';
 import { GROUND_Y } from './HubTerrain';
 
 const birdScene = '/models/bird/bird.min.glb';
@@ -39,7 +38,6 @@ export const BirdRescue = ({ playerBody }) => {
   const phaseStartedAt = useRef(0);
   const path = useRef(null);
   const hangPosition = useRef(new Vector3());
-  const showHubMessage = usePageStore((state) => state.showHubMessage);
   const { scene, animations } = useGLTF(birdScene);
   const { actions } = useAnimations(animations, birdRef);
   const prefersReducedMotion = useMemo(
@@ -67,7 +65,6 @@ export const BirdRescue = ({ playerBody }) => {
   const dropPlayer = (body) => {
     body.setBodyType(RigidBodyType.Dynamic, true);
     body.setLinvel({ x: 0, y: 0, z: 0 }, true);
-    showHubMessage('Back to camp.');
   };
 
   useFrame(({ clock }) => {
@@ -87,7 +84,6 @@ export const BirdRescue = ({ playerBody }) => {
       if (prefersReducedMotion) {
         body.setTranslation({ x: DROP_POINT.x, y: DROP_POINT.y, z: DROP_POINT.z }, true);
         body.setLinvel({ x: 0, y: 0, z: 0 }, true);
-        showHubMessage('Back to camp.');
         return;
       }
 

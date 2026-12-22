@@ -195,7 +195,7 @@ export const experiences = [
     iconBg: 'white',
     icon: plaid,
     date: 'July 2026 - Present',
-    points: ['Intelligent Tooling'],
+    points: ['Internal AI and developer tooling for Plaid engineers: coding agents, MCP servers, and plugins.'],
   },
   {
     title: 'Software Engineering Intern',

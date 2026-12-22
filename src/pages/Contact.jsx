@@ -40,7 +40,7 @@ const Contact = () => (
     <article className="postcard">
       <div className="postcard__note">
         <p>Found all eight lanterns? Let me know. Didn't? Let me know anyway.</p>
-        <p>I build AI tools for engineers at Plaid. Write about work, three.js, or anything else.</p>
+        <p>I build AI tools for engineers at Plaid.</p>
         <p className="postcard__signature">Aryan</p>
       </div>
 
