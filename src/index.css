@@ -898,4 +898,52 @@ a.postcard__value:hover,
   line-height: 1.4;
   text-align: left;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  /* Anchor the bubble's tail, not its center, at the point above the camper's head. */
+  position: relative;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.speech-bubble--waiting {
+  display: flex;
+  gap: 4px;
+  padding: 9px 11px;
+}
+
+.speech-bubble--waiting span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1a1f35;
+  animation: waitingDot 1.2s ease-in-out infinite;
+}
+
+.speech-bubble--waiting span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.speech-bubble--waiting span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes waitingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-bubble--waiting span {
+    animation: none;
+    opacity: 0.6;
+  }
 }

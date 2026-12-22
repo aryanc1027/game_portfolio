@@ -235,22 +235,38 @@ const CAMPERS = [
   },
 ];
 
+const BUBBLE_ABOVE_GROUND = 1.2;
+
 const Camper = ({ position: [x, z], line }) => {
   const [isTalking, setIsTalking] = useState(false);
+  const [hasTalked, setHasTalked] = useState(false);
+
+  const startTalking = () => {
+    setIsTalking(true);
+    setHasTalked(true);
+  };
 
   return (
     <>
       <RigidBody
         type="fixed"
         colliders={false}
-        onIntersectionEnter={(payload) => isPlayer(payload) && setIsTalking(true)}
+        onIntersectionEnter={(payload) => isPlayer(payload) && startTalking()}
         onIntersectionExit={(payload) => isPlayer(payload) && setIsTalking(false)}
       >
         <CylinderCollider args={[1, 2.2]} position={[x, GROUND_Y + 1, z]} sensor />
       </RigidBody>
-      {isTalking && (
-        <Html position={[x, GROUND_Y + 2.6, z]} center zIndexRange={[40, 0]}>
-          <p className="speech-bubble">{line}</p>
+      {(isTalking || !hasTalked) && (
+        <Html position={[x, GROUND_Y + BUBBLE_ABOVE_GROUND, z]} zIndexRange={[40, 0]}>
+          {isTalking ? (
+            <p className="speech-bubble">{line}</p>
+          ) : (
+            <p className="speech-bubble speech-bubble--waiting" aria-label="This camper has something to say">
+              <span />
+              <span />
+              <span />
+            </p>
+          )}
         </Html>
       )}
     </>

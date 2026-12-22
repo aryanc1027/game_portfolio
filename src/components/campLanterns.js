@@ -1,10 +1,11 @@
+// Spread unevenly: some near props, some out at the edges. Keep |x| and |z| under 20 so the bird rescue does not trigger.
 export const HIDDEN_LANTERNS = [
-  { id: 'west-field', position: [-12, 2] },
-  { id: 'front-left', position: [-6.5, 9] },
-  { id: 'front', position: [0, 11] },
-  { id: 'front-right', position: [7, 9.5] },
-  { id: 'east', position: [12, 2.5] },
-  { id: 'behind-van', position: [11.5, -9] },
-  { id: 'west', position: [-13, -4] },
-  { id: 'by-the-gate', position: [-4.5, -13.5] },
+  { id: 'past-the-ball-gate', position: [-19, 4.5] },
+  { id: 'far-southwest', position: [-18, 16.5] },
+  { id: 'south-path', position: [-5.5, 18] },
+  { id: 'southeast-field', position: [10, 13.5] },
+  { id: 'far-east', position: [19, 7.5] },
+  { id: 'far-northeast', position: [18, -17] },
+  { id: 'behind-the-hills', position: [10.5, -15] },
+  { id: 'behind-the-tent', position: [-15.5, -12.5] },
 ];

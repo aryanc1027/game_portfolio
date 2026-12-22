@@ -6,7 +6,6 @@ const EMAIL = 'aryanc1027@gmail.com';
 const COPIED_MESSAGE_MS = 1800;
 
 const addressLines = [
-  { label: 'School email', href: 'mailto:aryanc@unc.edu', text: 'aryanc@unc.edu' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aryanc1027/', text: 'in/aryanc1027', external: true },
   { label: 'GitHub', href: 'https://github.com/aryanc1027', text: 'aryanc1027', external: true },
 ];
