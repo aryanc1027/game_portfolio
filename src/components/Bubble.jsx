@@ -31,7 +31,7 @@ export const Bubble = () => {
       [
         { id: 'projects', label: '⚙' },
         { id: 'about', label: '✨' },
-        { id: 'experience', label: '⚡' },
+        { id: 'technologies', label: '⚡' },
         { id: 'contact', label: '☕' },
       ],
     ],
@@ -42,7 +42,7 @@ export const Bubble = () => {
   const navigationSymbols = {
     projects: '⚙',
     about: '✨',
-    experience: '⚡',
+    technologies: '⚡',
     contact: '☕',
   };
 
@@ -59,10 +59,10 @@ export const Bubble = () => {
             <Center position-y={2.5} position-x={0.1}>
               <Text3D
                 font={'./fonts/font.json'}
-                size={0.4}
+                size={item.id === 'technologies' ? 0.32 : 0.4}
                 rotation-y={
                   -(index / level[currentStage].length) * Math.PI * 2 +
-                  (item.id === 'experience' || item.id === 'about'
+                  (item.id === 'technologies' || item.id === 'about'
                     ? 0.4
                     : item.id === 'projects' || item.id === 'contact'
                       ? -0.4
@@ -73,7 +73,7 @@ export const Bubble = () => {
                     ? 0
                     : item.id === 'about'
                       ? -1.4
-                      : item.id === 'experience'
+                      : item.id === 'technologies'
                         ? -0.2
                         : item.id === 'contact'
                           ? -0.4
@@ -82,7 +82,7 @@ export const Bubble = () => {
                 position-z={
                   item.id === 'about'
                     ? 0.06
-                    : item.id === 'experience'
+                    : item.id === 'technologies'
                       ? -1.3
                       : item.id === 'contact'
                         ? -0.2

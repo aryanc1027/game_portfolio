@@ -121,6 +121,11 @@ body.has-fixed-nav {
 
 .site-nav {
   height: var(--nav-height);
+  transition: transform 0.3s ease;
+}
+
+.site-nav--hidden {
+  transform: translateY(-100%);
 }
 
 .site-nav__drawer {
@@ -195,30 +200,8 @@ body.has-fixed-nav {
   border-color: var(--accent);
 }
 
-.section-exit-link {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: rgba(11, 13, 28, 0.84);
-  color: white;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-align: left;
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
 
-.section-exit-link .eyebrow {
-  color: rgba(255, 255, 255, 0.55);
-}
 
-.section-exit-link:hover {
-  border-color: var(--accent);
-}
 
 .hud-panel {
   background: rgba(11, 13, 28, 0.78);
@@ -453,4 +436,36 @@ body.has-fixed-nav {
   color: white;
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+/* ---------- Campsite ---------- */
+
+.hub-toast {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(11, 13, 28, 0.82);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: hubToastIn 0.25s ease-out both;
+}
+
+@keyframes hubToastIn {
+  from { opacity: 0; transform: translate(-50%, -6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.speech-bubble {
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1a1f35;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }

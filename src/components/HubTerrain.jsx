@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Text } from '@react-three/drei';
 import { CuboidCollider, CylinderCollider, RigidBody } from '@react-three/rapier';
+import { PLAYER_BODY_NAME } from './bodyNames';
 
 const PLATFORM_RADIUS = 4.9;
 const PATH_HALF_WIDTH = 1.2;
@@ -9,7 +10,7 @@ const PATH_START_Z = -4.6;
 const PATH_END_Z = -13.2;
 const GATE_Z = -11.6;
 // Top of the ground plane the stage props stand on, in the hub group's local space.
-const GROUND_Y = -0.9;
+export const GROUND_Y = -0.9;
 const GROUND_HALF_SIZE = 24;
 const STEP_RUN = 3.2;
 const STEP_COUNT = 4;
@@ -138,8 +139,8 @@ const GatePortal = ({ onEnter }) => {
     }
   });
 
-  const enterGate = () => {
-    if (hasEntered.current) return;
+  const enterGate = ({ other }) => {
+    if (hasEntered.current || other.rigidBodyObject?.name !== PLAYER_BODY_NAME) return;
     hasEntered.current = true;
     onEnter();
   };

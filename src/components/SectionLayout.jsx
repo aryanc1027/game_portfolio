@@ -1,37 +1,8 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { sections, sectionIndexByPath } from '../navigation';
-
-const SectionExit = ({ previousSection, nextSection }) => (
-  <nav className="relative z-10 max-w-4xl mx-auto mt-20 mb-12 px-4 flex flex-col sm:flex-row gap-3 justify-between items-stretch">
-    {previousSection ? (
-      <Link to={previousSection.path} className="section-exit-link">
-        <span className="eyebrow">Previous</span>
-        <span>← {previousSection.label}</span>
-      </Link>
-    ) : (
-      <Link to="/" className="section-exit-link">
-        <span className="eyebrow">Back to</span>
-        <span>← Home</span>
-      </Link>
-    )}
-    {nextSection ? (
-      <Link to={nextSection.path} className="section-exit-link sm:text-right">
-        <span className="eyebrow">Next</span>
-        <span>{nextSection.label} →</span>
-      </Link>
-    ) : (
-      <Link to="/" className="section-exit-link sm:text-right">
-        <span className="eyebrow">Back to</span>
-        <span>Home →</span>
-      </Link>
-    )}
-  </nav>
-);
+import { sections } from '../navigation';
 
 export const SectionLayout = ({ path, backdrop, children }) => {
-  const index = sectionIndexByPath(path);
-  const section = sections[index];
+  const section = sections.find((candidate) => candidate.path === path);
 
   useEffect(() => {
     // #root is fixed at 100vh, so the body (not the window) is the scroll container.
@@ -45,11 +16,9 @@ export const SectionLayout = ({ path, backdrop, children }) => {
         {backdrop}
       </div>
 
-      <main key={path} className="section-enter relative z-10 px-4 sm:px-6 pt-12 sm:pt-20">
+      <main key={path} className="section-enter relative z-10 px-4 sm:px-6 pt-12 sm:pt-20 pb-20">
         {children}
       </main>
-
-      <SectionExit previousSection={sections[index - 1]} nextSection={sections[index + 1]} />
     </div>
   );
 };

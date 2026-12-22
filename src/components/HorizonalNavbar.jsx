@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { sections } from '../navigation';
 
+// Scrolling down past this point tucks the bar away; scrolling up brings it back.
+const HIDE_AFTER_PX = 80;
+
 const SectionLink = ({ section, isActive, className = '' }) => (
   <Link
     to={section.path}
@@ -15,6 +18,7 @@ const SectionLink = ({ section, isActive, className = '' }) => (
 
 export const HorizontalNavbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolledAway, setIsScrolledAway] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -24,10 +28,23 @@ export const HorizontalNavbar = () => {
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsScrolledAway(false);
   }, [pathname]);
 
+  useEffect(() => {
+    // #root is fixed at 100vh, so the body (not the window) scrolls.
+    let lastScrollTop = document.body.scrollTop;
+    const handleScroll = () => {
+      const scrollTop = document.body.scrollTop;
+      setIsScrolledAway(scrollTop > lastScrollTop && scrollTop > HIDE_AFTER_PX);
+      lastScrollTop = scrollTop;
+    };
+    document.body.addEventListener('scroll', handleScroll, { passive: true });
+    return () => document.body.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <nav className="site-nav fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[#0b0d1c]/85 border-b border-white/10">
+    <nav className={`site-nav ${isScrolledAway && !isMenuOpen ? 'site-nav--hidden' : ''} fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[#0b0d1c]/85 border-b border-white/10`}>
       <div className="flex justify-between items-center w-full relative z-[102]">
         <Link to="/" className="text-white text-base sm:text-lg font-bold hover:text-[#c4b5fd] no-underline">
           Aryan Choudhary

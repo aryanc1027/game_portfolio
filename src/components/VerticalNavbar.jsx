@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { usePageStore } from '../store';
+import { sections } from '../navigation';
 
 export const VerticalNavbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,42 +59,17 @@ export const VerticalNavbar = () => {
         } md:block fixed md:static top-0 left-0 w-screen h-screen md:w-auto md:h-auto bg-[#1a1f35] md:bg-transparent z-[90] flex items-center justify-center`}
       >
         <ul className="list-none p-0 m-0 space-y-6 md:space-y-2 md:flex md:flex-col md:gap-4">
-          <li className="my-1">
-            <Link 
-              to="/about" 
-              className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
-              onClick={toggleMenu}
-            >
-              About ✨
-            </Link>
-          </li>
-          <li className="my-1">
-            <Link 
-              to="/projects" 
-              className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
-              onClick={toggleMenu}
-            >
-              Projects ⚙️
-            </Link>
-          </li>
-          <li className="my-1">
-            <Link 
-              to="/experience" 
-              className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
-              onClick={toggleMenu}
-            >
-              Experience ⚡
-            </Link>
-          </li>
-          <li className="my-1">
-            <Link 
-              to="/contact" 
-              className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
-              onClick={toggleMenu}
-            >
-              Contact ☕
-            </Link>
-          </li>
+          {sections.map((section) => (
+            <li key={section.path} className="my-1">
+              <Link
+                to={section.path}
+                className="text-white no-underline text-2xl md:text-xl transition-all duration-300 block py-1 hover:text-[#9e69da] md:hover:-translate-x-2"
+                onClick={toggleMenu}
+              >
+                {section.label} {section.icon}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>

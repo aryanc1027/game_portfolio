@@ -8,6 +8,7 @@ import { CharacterController } from './CharacterController';
 import { Bubble } from './Bubble';
 import { Stage } from './Stage';
 import { HubTerrain } from './HubTerrain';
+import { CampActivities } from './CampActivities';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -88,6 +89,7 @@ export const Experience = () => {
         </RigidBody>
 
         <HubTerrain onEnterGate={() => navigate('/play')} />
+        <CampActivities />
 
         {/* CHARACTER */}
         <CharacterController />

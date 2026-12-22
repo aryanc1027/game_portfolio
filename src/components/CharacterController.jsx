@@ -5,6 +5,7 @@ import { useRef, useState, useEffect } from 'react';
 import { Controls } from '../App';
 import { pageStates, usePageStore } from '../store';
 import Character from './Character';
+import { PLAYER_BODY_NAME } from './bodyNames';
 import * as THREE from 'three';
 
 const JUMP_FORCE = 0.5;
@@ -33,11 +34,13 @@ export const CharacterController = () => {
   const [touchDirection, setTouchDirection] = useState({ x: 0, z: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
-  const { characterState, setCharacterState, currentPage } = usePageStore(
+  const { characterState, setCharacterState, currentPage, hasMoved, markMoved } = usePageStore(
     (state) => ({
       characterState: state.characterState,
       setCharacterState: state.setCharacterState,
-      currentPage: state.currentPage
+      currentPage: state.currentPage,
+      hasMoved: state.hasMoved,
+      markMoved: state.markMoved,
     })
   );
 
@@ -164,6 +167,8 @@ export const CharacterController = () => {
       }
     }
 
+    if (changeRotation && !hasMoved) markMoved();
+
     // Apply movement
     rigidbody.current.applyImpulse(impulse, true);
     const linvel = rigidbody.current.linvel();
@@ -212,6 +217,7 @@ export const CharacterController = () => {
     <group>
       <RigidBody
         ref={rigidbody}
+        name={PLAYER_BODY_NAME}
         colliders={false}
         scale={[0.5, 0.5, 0.5]}
         enabledRotations={[false, false, false]}

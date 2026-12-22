@@ -1,29 +1,25 @@
 import React from 'react';
+import {
+  VerticalTimeline,
+  VerticalTimelineElement,
+} from 'react-vertical-timeline-component';
+import 'react-vertical-timeline-component/style.min.css';
+import { experiences } from '../constants/index';
 import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 import { SakuraPetals } from '../scenes/SakuraPetals';
 
-const chapters = [
-  {
-    title: 'Speedi Delivery',
-    content:
-      "As Chief Technology Officer, I've spearheaded numerous technological initiatives that have transformed our delivery operations. Through innovative solutions and strategic implementation, we've achieved remarkable growth, successfully completing over 10,000 deliveries in our first six months. This milestone not only demonstrates our operational efficiency but also highlights our commitment to providing reliable and swift delivery services to our community.",
-  },
-  {
-    title: 'TechX',
-    content:
-      "In my role as Engineering Manager, I've taken on the responsibility of nurturing and developing the next generation of tech talent. I work closely with members to guide them through the complexities of full-stack development, ensuring they have the skills and confidence needed for successful demo day presentations. My approach combines hands-on technical mentorship with strategic project management, helping teams navigate challenges and deliver impressive results. Previously as Rush Chair, I played a crucial role in identifying and recruiting exceptional talent, contributing to the organization's growth and diversity.",
-  },
-  {
-    title: 'The Art of Coffee',
-    content:
-      "My journey as a barista was more than just making coffee – it was an exploration into the artistry of beverage crafting. Each drink was a canvas where I could experiment with different flavors, textures, and presentations. From perfecting the delicate balance of a hand-crafted latte to creating custom drink combinations that delighted customers, I discovered that making coffee was as much about creativity as it was about precision. Training others became an opportunity to share this passion, showing them how small adjustments in technique could transform an ordinary drink into something extraordinary. This experience taught me that even in seemingly routine tasks, there's always room for innovation and personal expression.",
-  },
-  {
-    title: 'Beyond School & Work',
-    content:
-      "Outside the world of technology, I find balance and creativity in swimming and cooking. The pool provides a space for reflection and physical challenge, while the kitchen has become my laboratory for creativity. In cooking, I've discovered parallels with programming – both require precision, creativity, and the ability to combine different elements into a harmonious whole. Whether I'm experimenting with new spice combinations or perfecting traditional recipes, I approach cooking with the same attention to detail and passion for innovation that I bring to my technical work.",
-  },
-];
+const logosThatFillTheIcon = new Set(['CERN', 'Plaid']);
+
+const CompanyIcon = ({ experience }) =>
+  logosThatFillTheIcon.has(experience.company_name) ? (
+    <div className="flex justify-center items-center w-full h-full overflow-hidden rounded-full">
+      <img src={experience.icon} alt={experience.company_name} className="w-full h-full object-cover" />
+    </div>
+  ) : (
+    <div className="flex justify-center items-center w-full h-full p-1.5">
+      <img src={experience.icon} alt={experience.company_name} className="w-[72%] h-[72%] object-contain" />
+    </div>
+  );
 
 const SakuraBackdrop = () => (
   <>
@@ -38,20 +34,50 @@ export const About = () => (
     <SectionHeading
       eyebrow="About"
       title="Hey there! I'm Aryan Choudhary"
-      subtitle="Computer Science and Applied Mathematics double major at UNC Chapel Hill"
+      subtitle="Computer Science and Applied Mathematics double major at UNC Chapel Hill. Here's where I've worked, newest first."
     />
 
-    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10 text-left">
-      {chapters.map((chapter) => (
-        <article key={chapter.title} className="section-card p-6 sm:p-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3 sm:mb-4">
-            {chapter.title}
-          </h2>
-          <p className="text-white/80 text-base sm:text-lg leading-relaxed">
-            {chapter.content}
-          </p>
-        </article>
-      ))}
+    <div className="max-w-7xl mx-auto">
+      <VerticalTimeline lineColor="rgba(255, 255, 255, 0.35)">
+        {experiences.map((experience) => (
+          <VerticalTimelineElement
+            key={experience.company_name}
+            date={experience.date}
+            dateClassName="timeline-date"
+            iconStyle={{
+              background: 'white',
+              boxShadow: '0 0 0 4px var(--accent)',
+            }}
+            contentStyle={{
+              background: 'rgba(15, 23, 42, 0.86)',
+              borderRadius: '12px',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)',
+            }}
+            contentArrowStyle={{ borderRight: '7px solid rgba(15, 23, 42, 0.86)' }}
+            icon={<CompanyIcon experience={experience} />}
+          >
+            <div className="text-white text-left space-y-3">
+              <h3 className="text-lg sm:text-xl font-semibold">{experience.title}</h3>
+              <p className="font-medium text-[var(--accent)] text-sm sm:text-base">
+                {experience.company_name}
+              </p>
+              {experience.points.length > 0 && (
+                <ul className="space-y-2 sm:space-y-3 mt-4 list-none p-0">
+                  {experience.points.map((point) => (
+                    <li
+                      key={point}
+                      className="text-xs sm:text-sm text-white/75 pl-3 sm:pl-4 border-l border-white/25 leading-relaxed"
+                    >
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </VerticalTimelineElement>
+        ))}
+      </VerticalTimeline>
     </div>
   </SectionLayout>
 );

@@ -12,7 +12,7 @@ const generateLevel = () => {
     [
       { id: 'projects', label: 'Projects', correct: true },
       { id: 'about', label: 'About Me', correct: true },
-      { id: 'experience', label: 'Experience', correct: true },
+      { id: 'technologies', label: 'Technologies', correct: true },
       { id: 'contact', label: 'Contact', correct: true },
     ],
   ];
@@ -76,6 +76,22 @@ export const usePageStore = create(
 
     isIntroComplete: false,
     completeIntro: () => set({ isIntroComplete: true }),
+
+    hasMoved: false,
+    markMoved: () => set({ hasMoved: true }),
+
+    // Campsite activities on the hub's ground.
+    foundLanternIds: [],
+    findLantern: (id) =>
+      set((state) =>
+        state.foundLanternIds.includes(id)
+          ? state
+          : { foundLanternIds: [...state.foundLanternIds, id] }
+      ),
+    goalsScored: 0,
+    scoreGoal: () => set((state) => ({ goalsScored: state.goalsScored + 1 })),
+    hubMessage: null,
+    showHubMessage: (text) => set({ hubMessage: { text, shownAt: performance.now() } }),
 
   }))
 );

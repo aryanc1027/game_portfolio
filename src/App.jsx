@@ -3,6 +3,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from 'react-router-dom';
 import { KeyboardControls, useFont } from '@react-three/drei';
@@ -19,7 +20,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 
 const About = lazy(() => import('./pages/About'));
 const Projects = lazy(() => import('./pages/Projects'));
-const ExperiencePage = lazy(() => import('./pages/Experience'));
+const Technologies = lazy(() => import('./pages/Technologies'));
 const Contact = lazy(() => import('./pages/Contact'));
 const LanternRun = lazy(() => import('./game/LanternRun'));
 
@@ -92,7 +93,8 @@ function AppContent() {
           />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/technologies" element={<Technologies />} />
+          <Route path="/experience" element={<Navigate to="/technologies" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/play" element={<LanternRun />} />
         </Routes>

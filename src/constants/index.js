@@ -190,12 +190,12 @@ export const skills = [
 
 export const experiences = [
   {
-    title: 'Incoming Software Engineer',
+    title: 'Software Engineer',
     company_name: 'Plaid',
     iconBg: 'white',
     icon: plaid,
-    date: 'July 2026',
-    points:[]
+    date: 'July 2026 - Present',
+    points: ['Intelligent Tooling'],
   },
   {
     title: 'Software Engineering Intern',
