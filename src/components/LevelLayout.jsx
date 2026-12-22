@@ -43,7 +43,9 @@ export const LevelLayout = ({ path, backdrop, children }) => {
   const nextLevel = levels[level.number];
 
   useEffect(() => {
+    // #root is fixed at 100vh, so the body (not the window) is the scroll container.
     window.scrollTo(0, 0);
+    document.body.scrollTo(0, 0);
   }, [path]);
 
   return (

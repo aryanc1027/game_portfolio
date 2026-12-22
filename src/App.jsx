@@ -5,7 +5,7 @@ import {
   Route,
   useLocation,
 } from 'react-router-dom';
-import { KeyboardControls, Loader, useFont } from '@react-three/drei';
+import { KeyboardControls, useFont } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { Leva } from 'leva';
@@ -81,7 +81,6 @@ function AppContent() {
                   </Physics>
                 </Suspense>
               </Canvas>
-              <Loader />
               <Menu />
               <HubHud />
             </KeyboardControls>

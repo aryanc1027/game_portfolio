@@ -158,13 +158,13 @@ const GatePortal = () => {
         />
       </mesh>
       <Text
-        position={[0, 3.8, 0]}
-        fontSize={0.38}
+        position={[0, 2.2, 0.05]}
+        fontSize={0.34}
         font="./fonts/Poppins-ExtraBold.ttf"
         outlineWidth={0.02}
         outlineColor="#2a2f45"
       >
-        WALK IN: LEVEL 1
+        LEVEL 1
         <meshStandardMaterial color="#ffffff" toneMapped={false} />
       </Text>
       <RigidBody type="fixed" colliders={false} onIntersectionEnter={enterFirstLevel}>
