@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { lazy, useState, useMemo, useEffect } from 'react';
 import {
   BrowserRouter as Router,
   Routes,
@@ -8,22 +8,26 @@ import {
 import { KeyboardControls, useFont } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
-import { Leva } from 'leva';
 import { Suspense } from 'react';
 import { Experience } from './components/Experience';
-import { Menu } from './components/Menu';
+import { LoadingIntro } from './components/LoadingIntro';
 import { HubHud } from './components/HubHud';
 import { VerticalNavbar } from './components/VerticalNavbar';
 import { HorizontalNavbar } from './components/HorizonalNavbar.jsx';
-import { About } from './pages/About';
-import { Projects } from './pages/Projects';
-import Contact from './pages/Contact';
-import Experience_Page from './pages/Experience';
-import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/react"
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ExperiencePage = lazy(() => import('./pages/Experience'));
+const Contact = lazy(() => import('./pages/Contact'));
+const LanternRun = lazy(() => import('./game/LanternRun'));
 
-
+const Navbar = ({ pathname }) => {
+  if (pathname === '/') return <VerticalNavbar />;
+  if (pathname === '/play') return null;
+  return <HorizontalNavbar />;
+};
 
 export const Controls = {
   forward: 'forward',
@@ -66,31 +70,33 @@ function AppContent() {
 
   return (
     <>
-      {location.pathname === '/' ? <VerticalNavbar /> : <HorizontalNavbar />}
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <KeyboardControls map={map}>
-              <Leva hidden />
-              <Canvas shadows camera={cameraSettings}>
-                <color attach="background" args={['#2a2f45']} />
-                <Suspense fallback={null}>
-                  <Physics>
-                    <Experience />
-                  </Physics>
-                </Suspense>
-              </Canvas>
-              <Menu />
-              <HubHud />
-            </KeyboardControls>
-          }
-        />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/experience" element={<Experience_Page />} />
-      </Routes>
+      <Navbar pathname={location.pathname} />
+      <Suspense fallback={<div className="min-h-[100dvh] bg-[#1a1f35]" />}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <KeyboardControls map={map}>
+                <Canvas camera={cameraSettings} dpr={[1, 1.5]}>
+                  <color attach="background" args={['#2a2f45']} />
+                  <Suspense fallback={null}>
+                    <Physics>
+                      <Experience />
+                    </Physics>
+                  </Suspense>
+                </Canvas>
+                <LoadingIntro />
+                <HubHud />
+              </KeyboardControls>
+            }
+          />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/play" element={<LanternRun />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }

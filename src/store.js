@@ -74,10 +74,8 @@ export const usePageStore = create(
     characterState: 'Idle',
     setCharacterState: (characterState) => set({ characterState }),
 
-    isWelcomeAccepted: false,
-    setWelcomeAccepted: (accepted) => set({ isWelcomeAccepted: accepted }),
+    isIntroComplete: false,
+    completeIntro: () => set({ isIntroComplete: true }),
 
-    hasPlayerMoved: false,
-    setHasPlayerMoved: (value) => set({ hasPlayerMoved: value }),
   }))
 );

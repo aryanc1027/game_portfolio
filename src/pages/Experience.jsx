@@ -5,7 +5,7 @@ import {
   VerticalTimelineElement,
 } from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
-import { LevelLayout, LevelHeading } from '../components/LevelLayout';
+import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 import { SkyIslands } from '../scenes/SkyIslands';
 
 const logosThatFillTheIcon = new Set(['CERN', 'Plaid']);
@@ -29,34 +29,34 @@ const CompanyIcon = ({ experience }) =>
   );
 
 export const Experience = () => (
-  <LevelLayout path="/experience" backdrop={<SkyBackdrop />}>
-    <LevelHeading
-      eyebrow="INVENTORY"
+  <SectionLayout path="/experience" backdrop={<SkyBackdrop />}>
+    <SectionHeading
+      eyebrow="Skills"
       title="Skills & Experience"
       subtitle="Technologies, frameworks, and languages I've picked up along the way."
     />
 
-    <div className="max-w-6xl mx-auto level-card p-4 sm:p-8">
+    <div className="max-w-6xl mx-auto section-card p-4 sm:p-8">
       <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
         {skills.map((skill) => (
-          <div key={skill.name} className="inventory-slot group" title={skill.name}>
+          <div key={skill.name} className="skill-tile group" title={skill.name}>
             <img
               src={skill.imageUrl}
               alt={skill.name}
               className="w-3/5 h-3/5 object-contain transition-transform duration-300 group-hover:scale-110"
             />
-            <span className="inventory-slot__label">{skill.name}</span>
+            <span className="skill-tile__label" aria-hidden="true">{skill.name}</span>
           </div>
         ))}
       </div>
     </div>
 
     <div className="max-w-7xl mx-auto mt-20 sm:mt-28">
-      <LevelHeading
+      <SectionHeading
         as="h2"
-        eyebrow="QUEST LOG"
+        eyebrow="Experience"
         title="Work Experience"
-        subtitle="Checkpoints I've cleared so far, newest first."
+        subtitle="Where I've worked, newest first."
       />
 
       <VerticalTimeline lineColor="rgba(255, 255, 255, 0.35)">
@@ -64,19 +64,18 @@ export const Experience = () => (
           <VerticalTimelineElement
             key={experience.company_name}
             date={experience.date}
-            dateClassName="text-white/80 font-pixel text-[10px] tracking-widest"
+            dateClassName="timeline-date"
             iconStyle={{
               background: 'white',
               boxShadow: '0 0 0 4px var(--accent)',
             }}
             contentStyle={{
-              background: 'rgba(15, 23, 42, 0.72)',
-              backdropFilter: 'blur(10px)',
+              background: 'rgba(15, 23, 42, 0.86)',
               borderRadius: '12px',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.25)',
             }}
-            contentArrowStyle={{ borderRight: '7px solid rgba(15, 23, 42, 0.72)' }}
+            contentArrowStyle={{ borderRight: '7px solid rgba(15, 23, 42, 0.86)' }}
             icon={<CompanyIcon experience={experience} />}
           >
             <div className="text-white text-left space-y-3">
@@ -101,7 +100,7 @@ export const Experience = () => (
         ))}
       </VerticalTimeline>
     </div>
-  </LevelLayout>
+  </SectionLayout>
 );
 
 export default Experience;

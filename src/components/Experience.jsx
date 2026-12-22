@@ -4,44 +4,15 @@ import {
   CylinderCollider,
   RigidBody,
 } from '@react-three/rapier';
-import { usePageStore } from '../store';
 import { CharacterController } from './CharacterController';
 import { Bubble } from './Bubble';
 import { Stage } from './Stage';
-import { HubBoundary } from './HubBoundary';
-import { useState, useEffect, useRef } from 'react';
+import { HubTerrain } from './HubTerrain';
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const Experience = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-  const { currentSection, hasPlayerMoved, setHasPlayerMoved } = usePageStore((state) => ({
-    currentSection: state.activeSection,
-    hasPlayerMoved: state.hasPlayerMoved,
-    setHasPlayerMoved: state.setHasPlayerMoved
-  }));
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      const movementKeys = [
-        'w',
-        'a',
-        's',
-        'd',
-        'ArrowUp',
-        'ArrowDown',
-        'ArrowLeft',
-        'ArrowRight',
-        'Space',
-      ];
-      const key = e.key.startsWith('Arrow') ? e.key : e.key.toLowerCase();
-      if (movementKeys.includes(key)) {
-        setHasPlayerMoved(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [setHasPlayerMoved]);
-
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,16 +25,6 @@ export const Experience = () => {
       window.removeEventListener('resize', handleScroll);
       document.body.style.overflow = 'auto';
     };
-  }, []);
-
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const getTimeBasedGreeting = () => {
@@ -84,31 +45,9 @@ export const Experience = () => {
       <directionalLight
         position={[5, 5, 5]}
         intensity={0.3}
-        castShadow
         color={'#9e69da'}
       />
 
-      {/* Movement Prompt */}
-      {!hasPlayerMoved && currentSection === 'portfolio' && (
-        <Text
-          position={[0, 3, -3]}
-          fontSize={window.innerWidth < 768 ? 0.25 : 0.4}
-          font="./fonts/Poppins-ExtraBold.ttf"
-        >
-          {window.innerWidth < 768
-            ? 'Hold Screen & Drag to Move'
-            : 'Use WASD or Arrow Keys to Move'}
-          <meshStandardMaterial color={'black'} opacity={1} transparent />
-          <Text
-            position={[0, -0.4, 0]}
-            fontSize={window.innerWidth < 768 ? 0.17 : 0.27}
-            font="./fonts/Poppins-ExtraBold.ttf"
-          >
-            Run into a bubble, or walk through the gate
-            <meshStandardMaterial color={'white'} opacity={1} transparent />
-          </Text>
-        </Text>
-      )}
       {/* Time-based Greeting */}
       <Text
         position={[0, -0.92, 0]}
@@ -148,7 +87,7 @@ export const Experience = () => {
           <CylinderCollider args={[1 / 2, 5]} />
         </RigidBody>
 
-        <HubBoundary />
+        <HubTerrain onEnterGate={() => navigate('/play')} />
 
         {/* CHARACTER */}
         <CharacterController />

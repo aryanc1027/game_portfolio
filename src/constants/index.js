@@ -252,7 +252,6 @@ export const experiences = [
 export const projects = [
   {
     iconUrl: brain,
-    theme: 'btn-back-blue',
     name: 'Synapse AI',
     description:
       'Developed a full-stack web application to enhance personalized learning by leveraging AI-powered flashcard generation from user-provided text or PDFs. The system enables users to improve retention and track progress dynamically, offering a seamless and secure learning experience.',
@@ -260,7 +259,6 @@ export const projects = [
   },
   {
     iconUrl: mood,
-    theme: 'btn-back-blue',
     name: 'MoodCast',
     description:
       'Developed a web application that combines weather data with music recommendations, creating a unique user experience. The application integrates the OpenWeatherMap API to fetch real-time weather information for any city globally, and the Spotify API to suggest playlists based on the current weather conditions..',
@@ -268,7 +266,6 @@ export const projects = [
   },
   {
     iconUrl: plane,
-    theme: 'btn-back-blue',
     name: 'TravelAI',
     description:
       'Built an AI-powered travel planning mobile app using React Native, integrating Firebase Authentication, Mapbox, Unsplashed, API Ninja, and the Google Gemini API\'s to provide personalized trip recommendations, real-time itinerary generation, and seamless cross-platform support.',
@@ -276,7 +273,6 @@ export const projects = [
   },
   {
     iconUrl: news,
-    theme: 'btn-back-blue',
     name: 'CS-XL',
     description:
       'Created a dynamic newsfeed system for the CS-XL website using Angular and TypeScript on the front-end, enabling users to view and interact with a stream of updates and content related to the university.',
@@ -284,7 +280,6 @@ export const projects = [
   },
   {
     iconUrl: camera,
-    theme: 'btn-back-blue',
     name: 'Image Processing Pipeline',
     description:
       'Engineered an image processing pipeline to convert raw camera images into high-quality, display-ready images through steps like linearization, white balancing, demosaicing, color correction, brightness adjustment, gamma encoding, and compression. Built a simple camera obscura for hands-on experience in computational imaging and digital photography.',
@@ -293,7 +288,6 @@ export const projects = [
 
   {
     iconUrl: linkedin,
-    theme: 'btn-back-blue',
     name: 'Linkedin Recruiter Web Scraper',
     description:
       'Developed a LinkedIn Recruiter Data Extraction platform using Python, integrating Playwright, Beautiful Soup, and Selenium for seamless data scraping. Implemented NLP for intelligent data formatting and utilized pandas for clear data presentation in Excel and SQL, streamlining recruitment insights.',
@@ -301,7 +295,6 @@ export const projects = [
   },
   {
     iconUrl: room,
-    theme: 'btn-back-blue',
     name: 'Personal Website (old)',
     description:
       'Designed a personal website using Three.js, Blender, and GSAP, featuring immersive 3D visuals, dynamic lighting, and interactive camera controls. Integrated HTML, CSS, and Node.js for seamless functionality and a user-friendly interface.',

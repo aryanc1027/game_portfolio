@@ -1,17 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { levels } from '../levels';
+import { sections } from '../navigation';
 
-const LevelLink = ({ level, isActive, className = '', onClick }) => (
+const SectionLink = ({ section, isActive, className = '' }) => (
   <Link
-    to={level.path}
-    onClick={onClick}
+    to={section.path}
     aria-current={isActive ? 'page' : undefined}
-    className={`level-nav-link ${isActive ? 'level-nav-link--active' : ''} ${className}`}
-    style={{ '--accent': level.accent }}
+    className={`nav-link ${isActive ? 'nav-link--active' : ''} ${className}`}
+    style={{ '--accent': section.accent }}
   >
-    <span className="font-pixel text-[9px] tracking-widest opacity-80 mr-2">LV{level.number}</span>
-    {level.section} {level.icon}
+    {section.label}
   </Link>
 );
 
@@ -20,10 +18,8 @@ export const HorizontalNavbar = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.body.style.paddingTop = '52px';
-    return () => {
-      document.body.style.paddingTop = '0px';
-    };
+    document.body.classList.add('has-fixed-nav');
+    return () => document.body.classList.remove('has-fixed-nav');
   }, []);
 
   useEffect(() => {
@@ -31,21 +27,21 @@ export const HorizontalNavbar = () => {
   }, [pathname]);
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-[1000] px-4 py-3 bg-[#0f1222]/80 backdrop-blur-md border-b border-white/10">
+    <nav className="site-nav fixed top-0 inset-x-0 z-[1000] px-4 flex items-center bg-[#0b0d1c]/85 border-b border-white/10">
       <div className="flex justify-between items-center w-full relative z-[102]">
         <Link to="/" className="text-white text-base sm:text-lg font-bold hover:text-[#c4b5fd] no-underline">
-          ⛩ Hub World
+          Aryan Choudhary
         </Link>
         <div className="hidden md:flex gap-1 lg:gap-2">
-          {levels.map((level) => (
-            <LevelLink key={level.path} level={level} isActive={pathname === level.path} />
+          {sections.map((section) => (
+            <SectionLink key={section.path} section={section} isActive={pathname === section.path} />
           ))}
         </div>
         <button
           className="md:hidden text-white focus:outline-none flex flex-col gap-1.5 border-none p-0 z-[102]"
           onClick={() => setIsMenuOpen((open) => !open)}
           style={{ background: 'none' }}
-          aria-label={isMenuOpen ? 'Close level select' : 'Open level select'}
+          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? (
@@ -62,19 +58,16 @@ export const HorizontalNavbar = () => {
           )}
         </button>
       </div>
-      <div
-        className={`${
-          isMenuOpen ? 'flex' : 'hidden'
-        } md:hidden fixed left-0 top-[52px] w-screen h-[calc(100dvh-52px)] bg-[#0f1222] z-[1100] flex-col items-center justify-center gap-4`}
-      >
-        <p className="font-pixel text-[10px] tracking-[0.3em] text-white/60 mb-2">LEVEL SELECT</p>
-        {levels.map((level) => (
-          <LevelLink
-            key={level.path}
-            level={level}
-            isActive={pathname === level.path}
+      <div className={`${isMenuOpen ? 'flex' : 'hidden'} site-nav__drawer md:hidden`}>
+        <Link to="/" className="nav-link text-2xl">
+          Home
+        </Link>
+        {sections.map((section) => (
+          <SectionLink
+            key={section.path}
+            section={section}
+            isActive={pathname === section.path}
             className="text-2xl"
-            onClick={() => setIsMenuOpen(false)}
           />
         ))}
       </div>

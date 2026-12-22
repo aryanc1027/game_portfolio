@@ -7,8 +7,8 @@ export const VerticalNavbar = () => {
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   const [visible, setVisible] = useState(true);
   
-  const { isWelcomeAccepted } = usePageStore((state) => ({
-    isWelcomeAccepted: state.isWelcomeAccepted,
+  const { isIntroComplete } = usePageStore((state) => ({
+    isIntroComplete: state.isIntroComplete,
   }));
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export const VerticalNavbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollPos]);
 
-  if (!isWelcomeAccepted) {
+  if (!isIntroComplete) {
     return null;
   }
 

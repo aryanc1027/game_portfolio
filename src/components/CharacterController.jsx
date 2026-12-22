@@ -16,6 +16,15 @@ const RUN_VEL = 0.25;
 const TOUCH_SENSITIVITY = 0.05;
 const JOYSTICK_RADIUS = 50;
 const DEAD_ZONE = 10;
+const FLOOR_NORMAL_MIN_Y = 0.5;
+
+// Reused every frame so the render loop does not allocate.
+const characterPosition = new THREE.Vector3();
+const targetCameraPosition = new THREE.Vector3();
+const targetLookAt = new THREE.Vector3();
+const cameraDirection = new THREE.Vector3();
+const cameraPosition = new THREE.Vector3();
+const lookAt = new THREE.Vector3();
 
 export const CharacterController = () => {
   const [isMobile, setIsMobile] = useState(false);
@@ -24,12 +33,11 @@ export const CharacterController = () => {
   const [touchDirection, setTouchDirection] = useState({ x: 0, z: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
-  const { characterState, setCharacterState, currentPage, setHasPlayerMoved } = usePageStore(
+  const { characterState, setCharacterState, currentPage } = usePageStore(
     (state) => ({
       characterState: state.characterState,
       setCharacterState: state.setCharacterState,
-      currentPage: state.currentPage,
-      setHasPlayerMoved: state.setHasPlayerMoved
+      currentPage: state.currentPage
     })
   );
 
@@ -64,7 +72,6 @@ export const CharacterController = () => {
     setTouchStart({ x: touch.clientX, z: touch.clientY });
     setTouchMove({ x: touch.clientX, z: touch.clientY });
     setIsDragging(true);
-    setHasPlayerMoved(true);
   };
 
   const handleTouchMove = (event) => {
@@ -179,35 +186,21 @@ export const CharacterController = () => {
     }
 
     // Camera follow
-    const characterWorldPosition = character.current.getWorldPosition(
-      new THREE.Vector3()
-    );
+    const characterWorldPosition = character.current.getWorldPosition(characterPosition);
 
-    const targetCameraPosition = new THREE.Vector3(
+    targetCameraPosition.set(
       characterWorldPosition.x,
       currentPage === pageStates.CONTENT ? 6 : 0,
       characterWorldPosition.z + 14
     );
-
     state.camera.position.lerp(targetCameraPosition, delta * 2);
 
-    const targetLookAt = new THREE.Vector3(
-      characterWorldPosition.x,
-      0,
-      characterWorldPosition.z
-    );
-
-    const direction = new THREE.Vector3();
-    state.camera.getWorldDirection(direction);
-
-    const position = new THREE.Vector3();
-    state.camera.getWorldPosition(position);
-
-    const currentLookAt = position.clone().add(direction);
-    const lerpedLookAt = new THREE.Vector3();
-
-    lerpedLookAt.lerpVectors(currentLookAt, targetLookAt, delta * 2);
-    state.camera.lookAt(lerpedLookAt);
+    targetLookAt.set(characterWorldPosition.x, 0, characterWorldPosition.z);
+    state.camera.getWorldDirection(cameraDirection);
+    state.camera.getWorldPosition(cameraPosition);
+    const currentLookAt = cameraPosition.add(cameraDirection);
+    lookAt.lerpVectors(currentLookAt, targetLookAt, delta * 2);
+    state.camera.lookAt(lookAt);
   });
 
   const resetPosition = () => {
@@ -222,8 +215,11 @@ export const CharacterController = () => {
         colliders={false}
         scale={[0.5, 0.5, 0.5]}
         enabledRotations={[false, false, false]}
-        onCollisionEnter={() => {
-          isOnFloor.current = true;
+        onCollisionEnter={({ manifold }) => {
+          // Only floor contacts re-arm the jump, so touching a wall mid-air cannot climb it.
+          if (Math.abs(manifold.normal().y) > FLOOR_NORMAL_MIN_Y) {
+            isOnFloor.current = true;
+          }
         }}
         onIntersectionEnter={({ other }) => {
           if (other.rigidBodyObject.name === 'void') {

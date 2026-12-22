@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const islands = [
   { position: [-7.5, 2.5, -4], scale: 1.1 },
@@ -56,15 +57,23 @@ const Cloud = ({ position, scale }) => (
   </Float>
 );
 
-export const SkyIslands = () => (
-  <Canvas camera={{ position: [0, 0, 10], fov: 55 }} dpr={[1, 1.5]}>
-    <ambientLight intensity={0.9} />
-    <directionalLight position={[5, 8, 5]} intensity={1.2} color="#fff7d6" />
-    {clouds.map((cloud) => (
-      <Cloud key={cloud.position.join()} {...cloud} />
-    ))}
-    {islands.map((island) => (
-      <Island key={island.position.join()} {...island} />
-    ))}
-  </Canvas>
-);
+export const SkyIslands = () => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 10], fov: 55 }}
+      dpr={[1, 1.5]}
+      frameloop={prefersReducedMotion ? 'demand' : 'always'}
+    >
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[5, 8, 5]} intensity={1.2} color="#fff7d6" />
+      {clouds.map((cloud) => (
+        <Cloud key={cloud.position.join()} {...cloud} />
+      ))}
+      {islands.map((island) => (
+        <Island key={island.position.join()} {...island} />
+      ))}
+    </Canvas>
+  );
+};

@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { DoubleSide, Object3D } from 'three';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const PETAL_COUNT = 140;
 const FALL_TOP = 8;
@@ -46,10 +47,18 @@ const Petals = () => {
   );
 };
 
-export const SakuraPetals = () => (
-  <Canvas camera={{ position: [0, 0, 10], fov: 50 }} dpr={[1, 1.5]}>
-    <ambientLight intensity={0.8} />
-    <directionalLight position={[3, 5, 4]} intensity={0.8} color="#ffe4f1" />
-    <Petals />
-  </Canvas>
-);
+export const SakuraPetals = () => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 10], fov: 50 }}
+      dpr={[1, 1.5]}
+      frameloop={prefersReducedMotion ? 'demand' : 'always'}
+    >
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[3, 5, 4]} intensity={0.8} color="#ffe4f1" />
+      <Petals />
+    </Canvas>
+  );
+};

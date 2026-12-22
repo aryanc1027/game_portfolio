@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import Bird from '../models/Bird';
 import Loader from '../components/Loader';
-import { LevelLayout, LevelHeading } from '../components/LevelLayout';
+import { SectionLayout, SectionHeading } from '../components/SectionLayout';
 
 const contactLinks = [
   {
@@ -26,7 +26,7 @@ const contactLinks = [
   },
 ];
 
-const StarlightBackdrop = () => (
+const NightBackdrop = () => (
   <>
     <div className="absolute inset-0 night-sky" />
     <div className="absolute inset-0 night-stars" />
@@ -53,16 +53,16 @@ const StarlightBackdrop = () => (
 );
 
 const Contact = () => (
-  <LevelLayout path="/contact" backdrop={<StarlightBackdrop />}>
-    <LevelHeading
-      eyebrow="SAVE POINT"
+  <SectionLayout path="/contact" backdrop={<NightBackdrop />}>
+    <SectionHeading
+      eyebrow="Contact"
       title="Let's Connect!"
-      subtitle="You made it to the summit. Leave a message and I'll get back to you."
+      subtitle="Reach out by email, or find me on LinkedIn and GitHub."
     />
 
     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
       {contactLinks.map((card) => (
-        <div key={card.label} className="level-card level-card--interactive p-6 sm:p-8">
+        <div key={card.label} className="section-card section-card--interactive p-6 sm:p-8">
           <h2 className="text-2xl md:text-3xl font-semibold mb-4">{card.label}</h2>
           <div className="space-y-2">
             {card.links.map((link) => (
@@ -79,7 +79,7 @@ const Contact = () => (
         </div>
       ))}
     </div>
-  </LevelLayout>
+  </SectionLayout>
 );
 
 export default Contact;
