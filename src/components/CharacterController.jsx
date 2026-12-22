@@ -120,6 +120,9 @@ export const CharacterController = ({ bodyRef }) => {
   }, [isMobile, isDragging]);
 
   useFrame((state, delta) => {
+    // Rapier creates the body after the first render, so it can be missing for a frame.
+    if (!rigidbody.current) return;
+    if (bodyRef) bodyRef.current = rigidbody.current;
     const impulse = { x: 0, y: 0, z: 0 };
     let changeRotation = false;
 
@@ -205,10 +208,6 @@ export const CharacterController = ({ bodyRef }) => {
     lookAt.lerpVectors(currentLookAt, targetLookAt, delta * 2);
     state.camera.lookAt(lookAt);
   });
-
-  useEffect(() => {
-    if (bodyRef) bodyRef.current = rigidbody.current;
-  }, [bodyRef]);
 
   const resetPosition = () => {
     rigidbody.current.setTranslation(vec3({ x: 0, y: 0, z: 0 }));
