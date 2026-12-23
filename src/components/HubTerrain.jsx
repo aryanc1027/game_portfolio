@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Text } from '@react-three/drei';
+import { CampLabel } from './CampLabel';
 import { CuboidCollider, CylinderCollider, RigidBody } from '@react-three/rapier';
 import { PLAYER_BODY_NAME } from './bodyNames';
 
@@ -21,13 +21,20 @@ const stairYaws = [0, Math.PI / 2, -Math.PI / 2];
 const propColliders = [
   { shape: 'cylinder', position: [-8.57, -8.86], radius: 1.4, height: 2 },
   { shape: 'cylinder', position: [-7.8, -6.55], radius: 0.8, height: 1 },
-  { shape: 'cylinder', position: [-8.1, -1.5], radius: 0.35, height: 3 },
-  { shape: 'cylinder', position: [-3.3, -8.59], radius: 0.25, height: 2 },
+  { shape: 'cylinder', position: [-10.5, -2.8], radius: 0.35, height: 3 },
+  { shape: 'cylinder', position: [-8, 7], radius: 0.25, height: 2 },
   { shape: 'cylinder', position: [-10.21, -7.06], radius: 0.45, height: 2 },
   { shape: 'cylinder', position: [8.15, -3.29], radius: 0.45, height: 2 },
   { shape: 'cylinder', position: [1.9, 7.05], radius: 0.4, height: 0.8 },
   { shape: 'box', position: [7.87, -5.59], halfExtents: [1.9, 1, 0.95], yaw: -0.52 },
   { shape: 'box', position: [0.5, -18.5], halfExtents: [7, 2.5, 2], yaw: 0 },
+  // Torii posts: the Lantern Run gate, then the two small gates.
+  { shape: 'cylinder', position: [1.84, -11.43], radius: 0.38, height: 4 },
+  { shape: 'cylinder', position: [-1.71, -11.56], radius: 0.38, height: 4 },
+  { shape: 'cylinder', position: [-6.4, -12.87], radius: 0.25, height: 3 },
+  { shape: 'cylinder', position: [-8.11, -12.26], radius: 0.25, height: 3 },
+  { shape: 'cylinder', position: [8.15, -12.19], radius: 0.25, height: 3 },
+  { shape: 'cylinder', position: [6.47, -12.89], radius: 0.25, height: 3 },
 ];
 
 const Ground = () => (
@@ -160,16 +167,9 @@ const GatePortal = ({ onEnter }) => {
           depthWrite={false}
         />
       </mesh>
-      <Text
-        position={[0, 2.2, 0.05]}
-        fontSize={0.42}
-        font="./fonts/Poppins-ExtraBold.ttf"
-        outlineWidth={0.015}
-        outlineColor="#2a2f45"
-      >
+      <CampLabel position={[0, 2.2, 0.1]} size={0.32}>
         Lantern Run
-        <meshStandardMaterial color="#ffffff" toneMapped={false} />
-      </Text>
+      </CampLabel>
       <RigidBody type="fixed" colliders={false} onIntersectionEnter={enterGate}>
         <CuboidCollider args={[PATH_HALF_WIDTH, 1.5, 0.25]} position-y={1.5} sensor />
       </RigidBody>

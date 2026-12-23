@@ -27,6 +27,10 @@ const POST_SPACING = 8;
 const POST_COUNT = 10;
 const GATE_SPACING = 32;
 const GATE_COUNT = 3;
+// Wide enough that both posts stand outside the outer lanes, so no lane runs through a post.
+const GATE_SCALE = 24;
+// The torii model's feet sit this far below its origin per unit of scale.
+const GATE_FOOT_PER_SCALE = 0.22;
 const STONE_POOL = 18;
 const LANTERN_POOL = 14;
 
@@ -94,7 +98,7 @@ const Scenery = ({ distance }) => {
       ))}
       {Array.from({ length: GATE_COUNT }, (_, index) => (
         <group key={`gate-${index}`} ref={(group) => (gates.current[index] = group)}>
-          <Torii position-y={2.6} rotation={[Math.PI, -0.82, Math.PI]} scale={12} />
+          <Torii position-y={GATE_SCALE * GATE_FOOT_PER_SCALE} rotation={[Math.PI, -0.82, Math.PI]} scale={GATE_SCALE} />
         </group>
       ))}
     </>
